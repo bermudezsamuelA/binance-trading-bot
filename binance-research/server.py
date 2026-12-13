@@ -16,14 +16,16 @@ from optimize import FEE_PER_SIDE, NOTIONAL_USDT
 from strategy_engine import StrategyEngine
 from meta_filter import BUFFER_CANDLES as META_BUFFER_CANDLES
 from download_data import sync_historical_data
-from config import (ACTIVE_ROSTER, BINANCE_MARKET, KLINE_INTERVAL, KLINE_INTERVAL_MS, MARKET_DATA_REST_URL,
-                    PAY_FEES_WITH_BNB, PRESEED_MARGIN, PRESEED_MIN, V3_TESTNET)
+from config import (ACTIVE_ROSTER, BINANCE_MARKET, BNB_AUTO_TOPUP_USDT, KLINE_INTERVAL, KLINE_INTERVAL_MS,
+                    MARKET_DATA_REST_URL, MULTITF_LIVE, MULTITF_MODELS_DIR, MULTITF_ROSTER, PAY_FEES_WITH_BNB,
+                    PRESEED_MARGIN, PRESEED_MIN, V3_TESTNET)
 
 sys.stdout.reconfigure(encoding='utf-8')
 
 # Se declara vacía. Así los subprocesos de Windows no cargan la IA en RAM.
 engine = None
 v3 = None          # V3Trader del modo V3_TESTNET (v3_research/shadow/v3_trader.py); None = apagado
+multitf = None     # CrossSectionalPortfolioEngine del modo MULTITF_LIVE (2d+3e+11b); None = apagado
 
 
 def init_ledger():
@@ -230,18 +232,68 @@ def handle_request(message: dict):
 
     if req_type == "roster":
         try:
+            if multitf is not None:
+                return list(set(MULTITF_ROSTER + ledger.open_symbols()))
             return list(set((v3.symbols if v3 is not None else ACTIVE_ROSTER) + ledger.open_symbols()))
         except Exception as e:
             print(f"[LEDGER] No se pudo leer el ledger para el roster: {e}")
-        return ACTIVE_ROSTER
+        return MULTITF_ROSTER if multitf is not None else ACTIVE_ROSTER
 
     elif req_type == "market":
         # Node compara el mercado con el suyo antes de conectarse al WebSocket, compra notional_usdt por operacion
         # (el mismo NOTIONAL_USDT que simula el backtest en optimize.py) y se suscribe a las velas de kline_interval
         # y, si las comisiones se pagan con BNB (config.PAY_FEES_WITH_BNB, la comision del backtest), vigila ese saldo
-        return {"market": BINANCE_MARKET, "notional_usdt": float(NOTIONAL_USDT), "kline_interval": KLINE_INTERVAL,
+        resp = {"market": BINANCE_MARKET, "notional_usdt": float(NOTIONAL_USDT),
+                "kline_interval": "1m" if multitf is not None else KLINE_INTERVAL,
                 "pay_fees_with_bnb": bool(PAY_FEES_WITH_BNB), "fee_per_side": float(FEE_PER_SIDE),
                 "v3_testnet": v3 is not None}
+        if multitf is not None:
+            resp["multitf_live"] = True
+        if BNB_AUTO_TOPUP_USDT > 0:
+            resp["bnb_auto_topup_usdt"] = float(BNB_AUTO_TOPUP_USDT)
+        return resp
+
+    elif req_type == "multitf_kline_1m":
+        # Vela cerrada de 1 min para el motor cross-sectional sincronizado (2d+3e+11b)
+        if multitf is None:
+            return {"actions": []}
+        try:
+            payload = message.get("payload") or {}
+            actions = multitf.ingest_1m(
+                coin=str(payload.get("symbol", "")),
+                open_time_ms=int(payload["open_time"]),
+                o=float(payload["open"]),
+                h=float(payload["high"]),
+                l=float(payload["low"]),
+                c=float(payload["close"]),
+                v=float(payload.get("volume", 0.0)),
+                tb=float(payload.get("taker_buy", 0.0)),
+            )
+            return {"actions": actions}
+        except Exception as e:
+            print(f"[MULTITF] Error procesando vela 1m: {e}")
+            return {"actions": [], "error": str(e)}
+
+    elif req_type == "multitf_tp_filled":
+        # Notifica a Python que un TP LIMIT nativo se ejecuto en Binance (sincroniza MTM y CUSUM)
+        if multitf is None:
+            return {"status": "ignored"}
+        try:
+            payload = message.get("payload") or {}
+            alert, cusum = multitf.notify_tp_filled(
+                coin=str(payload.get("symbol", "")),
+                fill_price=float(payload["fill_price"]),
+                exit_time=pd.Timestamp.utcnow().tz_localize(None),
+            )
+            return {"status": "ok", "cusum_alert": alert, "cusum": cusum}
+        except Exception as e:
+            print(f"[MULTITF] Error en multitf_tp_filled: {e}")
+            return {"status": "error", "message": str(e)}
+
+    elif req_type == "multitf_poll":
+        if multitf is None:
+            return {"actions": []}
+        return {"actions": multitf.pop_actions()}
 
     elif req_type == "v3_poll":
         # Senales S1H nuevas de la v3 y monedas que cumplieron la barrera de tiempo (solo con V3_TESTNET)
@@ -283,8 +335,8 @@ def handle_request(message: dict):
         payload = message.get("payload", {})
         symbol = payload.get("symbol")
         market_data = payload.get("market_data", {})
-        if v3 is not None:
-            return {"symbol": str(symbol).upper(), "action": "HOLD"}      # en modo V3_TESTNET deciden las senales de la v3
+        if v3 is not None or multitf is not None:
+            return {"symbol": str(symbol).upper(), "action": "HOLD"}      # en modo V3_TESTNET o MULTITF_LIVE deciden sus motores
         if market_data.get("open_time") is not None:
             fill_gap(symbol, int(market_data["open_time"]))
 
@@ -475,14 +527,34 @@ if __name__ == "__main__":
         print(f"[V3] Modo V3_TESTNET: {len(v3.symbols)} monedas en la testnet: {', '.join(v3.symbols)}")
         v3.start()
 
-    # 1. Sincronizar datos históricos (Solo el proceso maestro lo hace)
-    sync_historical_data(ACTIVE_ROSTER)
+    if MULTITF_LIVE:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "multitf"))
+        from live_engine import CrossSectionalPortfolioEngine
+        shadow_csv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "orders", "multitf_shadow.csv")
+        multitf = CrossSectionalPortfolioEngine(shadow_csv_path=shadow_csv)
+        if os.path.isdir(MULTITF_MODELS_DIR):
+            months_avail = sorted(
+                d for d in os.listdir(MULTITF_MODELS_DIR)
+                if os.path.isfile(os.path.join(MULTITF_MODELS_DIR, d, "metadata.json"))
+            )
+            if months_avail:
+                multitf.load_bundle_for_month(os.path.join(MULTITF_MODELS_DIR, months_avail[-1]))
+                print(f"[MULTITF] Modo MULTITF_LIVE activo (paquete {months_avail[-1]}): {', '.join(MULTITF_ROSTER)}")
+            else:
+                print(f"[MULTITF] AVISO: no hay paquetes mensuales en {MULTITF_MODELS_DIR}. Ejecuta multitf/retrain_monthly.py.")
+        multitf.preseed_history()
 
-    # 2. Instanciar el motor de estrategia pesada solo después de descargar
-    engine = StrategyEngine()
+    if multitf is None:
+        # 1. Sincronizar datos históricos (Solo el proceso maestro lo hace)
+        sync_historical_data(ACTIVE_ROSTER)
 
-    # 3. Precargar buffer con el historial inmediato
-    pre_seed_engine(ACTIVE_ROSTER)
+        # 2. Instanciar el motor de estrategia pesada solo después de descargar
+        engine = StrategyEngine()
+
+        # 3. Precargar buffer con el historial inmediato
+        pre_seed_engine(ACTIVE_ROSTER)
+    else:
+        engine = StrategyEngine()
 
     # 4. Iniciar ZMQ
     context = zmq.Context()
@@ -518,6 +590,6 @@ if __name__ == "__main__":
 
     try:
         import report
-        report.main(ACTIVE_ROSTER)
+        report.main(MULTITF_ROSTER if multitf is not None else ACTIVE_ROSTER)
     except Exception as e:
         print(f"[SISTEMA] No se pudo generar el resumen: {e}")

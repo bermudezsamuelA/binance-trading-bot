@@ -64,8 +64,10 @@ async function main() {
     let payFeesWithBnb: boolean;
     let feePerSide: number | null;
     let v3Testnet: boolean;
+    let multitfLive: boolean | undefined;
+    let bnbAutoTopUpUsdt: number | undefined;
     try {
-        ({ notionalUsdt: tradeQuoteUsdt, klineInterval, payFeesWithBnb, feePerSide, v3Testnet } =
+        ({ notionalUsdt: tradeQuoteUsdt, klineInterval, payFeesWithBnb, feePerSide, v3Testnet, multitfLive, bnbAutoTopUpUsdt } =
             parseBrainHandshake(await brain.ask('market'), config.MARKET));
     } catch (error: any) {
         console.error(`❌ ${error.message}`);
@@ -76,7 +78,7 @@ async function main() {
 
     // Comisiones con BNB (PAY_FEES_WITH_BNB en el .env): el backtest las cobra al 0.075 %; se vigila que Binance también
     const bnb = new BnbFeeMonitor(restClient, message => { telegram.sendMessage(message).catch(() => {}); },
-        { enabled: payFeesWithBnb, market: config.MARKET });
+        { enabled: payFeesWithBnb, market: config.MARKET, ...(bnbAutoTopUpUsdt ? { autoTopUpUsdt: bnbAutoTopUpUsdt } : {}) });
     const feeText = feePerSide === null ? '?' : `${(100 * feePerSide).toFixed(3)} %`;
     if (bnb.enabled) {
         const bnbUsdt = await bnb.checkBalance();
@@ -99,8 +101,10 @@ async function main() {
 
     const wsClient = new BinanceWSClient(roster, tradeQuoteUsdt,
         { rest: restClient, telegram, klineInterval, ...(bnb.enabled ? { bnb } : {}), ...(earn.active ? { earn } : {}),
-          ...(v3Testnet ? { v3: { pollMs: 30_000 } } : {}) });
+          ...(v3Testnet ? { v3: { pollMs: 30_000 } } : {}),
+          ...(multitfLive ? { multitf: { enabled: true, makerFirst: true } } : {}) });
     if (v3Testnet) console.log('🧪 Modo V3_TESTNET: se operan en la testnet las señales S1H de la v3 (TP/SL en %, barrera de 384 velas).');
+    if (multitfLive) console.log('🚀 Modo MULTITF_LIVE (2d+3e+11b): motor cross-sectional sincronizado 1m→1h→1D, Maker-First, TP LIMIT y Rollover 72h.');
     await wsClient.start();
 
     // Notificación de encendido exitoso

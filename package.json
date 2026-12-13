@@ -10,6 +10,10 @@
     "test": "tsx --test \"test/**/*.test.ts\"",
     "test:python": "cd binance-research && .venv\\Scripts\\python -m unittest test_ledger test_report test_server test_strategy_engine test_walk_forward test_filters test_meta_filter test_replication -v",
     "test:v3": "cd binance-research && .venv\\Scripts\\python -m unittest discover -s v3_research/shadow -p \"test_*.py\" -v",
+    "test:multitf": "cd binance-research && .venv\\Scripts\\python -m unittest discover -s multitf -p \"test_*.py\" -v",
+    "multitf:eval": "cd binance-research && .venv\\Scripts\\python -u multitf/prod_eval.py",
+    "multitf:charts": "cd binance-research && .venv\\Scripts\\python -u multitf/prod_charts.py",
+    "multitf:retrain": "cd binance-research && .venv\\Scripts\\python -u multitf/retrain_monthly.py",
     "replication": "cd binance-research && .venv\\Scripts\\python replication.py --download",
     "v3:shadow": "cd binance-research && .venv\\Scripts\\python v3_research\\shadow\\run_daily.py --download"
   },

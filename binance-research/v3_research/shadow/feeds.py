@@ -7,7 +7,7 @@
     mes en curso no tiene funding hasta que sale su archivo y run_daily.py no evalua mas alla.
   * DVOL de Deribit (BTC y ETH, 1 h) para el brazo S3 (D1): <v3_research>/cache/deribit/dvol_{CUR}_1h.json.
 
-Con la VPN activa las descargas pueden fallar (ver CLAUDE.md). Nada aqui opera ni lee claves.
+Con la VPN activa las descargas pueden fallar (ver AGENTS.md). Nada aqui opera ni lee claves.
 """
 import datetime as dt
 import io

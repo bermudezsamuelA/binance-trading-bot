@@ -1,5 +1,11 @@
 # Instrucciones del proyecto
 
+## Objetivo del proyecto
+
+- Esto es un proyecto de **trading**: la ganancia debe venir de comprar y vender, no de intereses.
+- No propongas ni cuentes como mejora productos de interés o rendimiento pasivo (Binance Earn flexible o a plazo, staking, préstamos, ahorro). Tampoco los uses para volver positivo un mes en un backtest.
+- Las estrategias se juzgan solo por el resultado de sus operaciones después de costos.
+
 ## Git
 
 - El comando de git de este usuario es `git2`, no `git`. Usa `git2` en todos los comandos de git que sugieras o ejecutes.
@@ -8,7 +14,8 @@
 - Los mensajes de commit se escriben en **inglés**, sin trailer `Co-Authored-By`.
 - Cuando el usuario diga "Haz commit": desde WSL con `git2`, agrega los últimos cambios, haz commit y **push** a la rama actual, y al final verifica que el autor sea `tlou520`.
 - Fuera de eso, no hagas commit ni push sin que el usuario lo pida expresamente.
-- La rama de trabajo actual es `Improvement-experiment-on-v2`. No cambies a `main` ni crees ramas sin confirmar.
+- La rama de trabajo actual es `Improvement-experiment-on-v3`. No cambies a `main` ni crees ramas sin confirmar.
+- **GitHub CLI (`gh`) y repositorio de Samuel (`upstream`):** `gh` está instalado en WSL (`/usr/bin/gh`, también accesible desde Windows vía `gh`) para gestionar a futuro PRs o envíos hacia el repositorio de Samuel (`upstream`: `bermudezsamuelA/binance-trading-bot`). **Nunca** hagas push, PRs ni operaciones contra `upstream` salvo que el usuario lo pida expresamente.
 
 ## Ejecución del bot y VPN
 
@@ -29,3 +36,5 @@
 ## Documentación
 
 - Los documentos del proyecto están en `doc/` y están versionados en esta rama.
+- **Lee primero `doc/resumen-ilustrado.md` en cada sesión nueva.** Es el documento de referencia: describe la estrategia vigente, la que se está trabajando para implementarla en el bot y probarla en trading real, y lo que falta para producción. Si cambia la estrategia vigente, actualiza ese documento.
+- El detalle técnico de cada ronda de pruebas está en `doc/estrategias-multimarco.md`.

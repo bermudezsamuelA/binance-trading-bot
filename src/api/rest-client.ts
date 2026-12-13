@@ -3,7 +3,8 @@ import * as crypto from 'crypto';
 import { config } from '../config/env';
 import type { FlexibleProduct } from './earn';
 import {
-    Execution, SymbolFilters, floorToStep, foreignFeeAssets, isTradable, parseExecution, tradesToResponse
+    Execution, SymbolFilters, floorToStep, foreignFeeAssets, formatPrice, isTradable, mergeExecutions,
+    parseExecution, tradesToResponse
 } from './execution';
 
 // Validez de las peticiones firmadas. Binance usa 5000 ms si no se envía; el máximo es 60000.
@@ -44,6 +45,12 @@ export function binanceError(error: any): { code?: number; msg: string; httpStat
 export function isInsufficientBalance(error: any): boolean {
     const e = binanceError(error);
     return e.code === ERR_NEW_ORDER_REJECTED && /insufficient balance/i.test(e.msg);
+}
+
+/** -2010 "Order would immediately match and take." (rechazo Post-Only en LIMIT_MAKER). */
+export function isPostOnlyReject(error: any): boolean {
+    const e = binanceError(error);
+    return e.code === ERR_NEW_ORDER_REJECTED && /immediately match and take/i.test(e.msg);
 }
 
 /** -1013 "Filter failure: NOTIONAL / MIN_NOTIONAL / LOT_SIZE / MARKET_LOT_SIZE": la cantidad no es negociable. */
@@ -289,6 +296,20 @@ export class BinanceRestClient {
         return price;
     }
 
+    /** Mejor bid y mejor ask actuales del libro (GET /api/v3/ticker/bookTicker, público). */
+    public async getBookTicker(symbol: string): Promise<{ bidPrice: number; askPrice: number }> {
+        const response = await this.http.get(
+            `${this.baseUrl}/v3/ticker/bookTicker?symbol=${symbol.toUpperCase()}`,
+            { timeout: REQUEST_TIMEOUT_MS }
+        );
+        const bidPrice = parseFloat(response.data.bidPrice);
+        const askPrice = parseFloat(response.data.askPrice);
+        if (!Number.isFinite(bidPrice) || !Number.isFinite(askPrice) || !(bidPrice > 0) || !(askPrice > 0)) {
+            throw new Error(`BookTicker no válido para ${symbol}`);
+        }
+        return { bidPrice, askPrice };
+    }
+
     /**
      * Precio medio con el que Binance valora las órdenes MARKET en los filtros NOTIONAL/MIN_NOTIONAL
      * (GET /api/v3/avgPrice: media de los últimos avgPriceMins minutos).
@@ -449,5 +470,174 @@ export class BinanceRestClient {
             }
             throw error;
         }
+    }
+
+    /**
+     * Coloca una orden LIMIT (GTC) o LIMIT_MAKER (Post-Only) con cantidad y precio redondeados a los filtros del par.
+     * Devuelve la respuesta cruda de Binance (para órdenes abiertas que descansan en el libro, como TP LIMIT).
+     */
+    public async placeLimitOrder(
+        symbol: string,
+        side: 'BUY' | 'SELL',
+        quantity: number | string,
+        price: number,
+        type: 'LIMIT' | 'LIMIT_MAKER' = 'LIMIT',
+        clientOrderId: string = newClientOrderId(side)
+    ): Promise<any> {
+        const key = symbol.toUpperCase();
+        const filters = await this.getSymbolFilters(key);
+        const qtyStr = typeof quantity === 'string' ? quantity : floorToStep(quantity, filters.stepSize);
+        const priceStr = formatPrice(parseFloat(floorToStep(price, filters.tickSize)), filters.tickSize);
+        if (!isTradable(parseFloat(qtyStr), parseFloat(priceStr), filters)) {
+            throw new Error(`Orden ${type} ${side} ${key} bajo mínimo (${qtyStr} @ ${priceStr})`);
+        }
+        const params: Record<string, any> = {
+            symbol: key,
+            side,
+            type,
+            quantity: qtyStr,
+            price: priceStr,
+            newOrderRespType: 'FULL',
+            newClientOrderId: clientOrderId,
+        };
+        if (type === 'LIMIT') params.timeInForce = 'GTC';
+        return this.signedRequest('post', '/v3/order', params);
+    }
+
+    /**
+     * Coloca una orden Take-Profit LIMIT GTC nativa en el libro de Binance (0 % deslizamiento de salida + tarifa Maker).
+     */
+    public async placeTakeProfitLimit(
+        symbol: string,
+        quantity: number | string,
+        tpPrice: number,
+        clientOrderId: string = newClientOrderId('SELL')
+    ): Promise<{ orderId: number; clientOrderId: string; price: number; origQty: number; status: string }> {
+        const raw = await this.placeLimitOrder(symbol, 'SELL', quantity, tpPrice, 'LIMIT', clientOrderId);
+        return {
+            orderId: Number(raw.orderId),
+            clientOrderId: String(raw.clientOrderId ?? clientOrderId),
+            price: parseFloat(raw.price ?? String(tpPrice)),
+            origQty: parseFloat(raw.origQty ?? String(quantity)),
+            status: String(raw.status ?? 'NEW'),
+        };
+    }
+
+    /**
+     * Compra híbrida Maker-First (Sugerencia 3):
+     * 1. Intenta entrar como Maker (LIMIT_MAKER Post-Only) al best bid durante hasta `timeoutMs` (25 s).
+     * 2. Si el precio se escapa > `maxChasePct` (0,05 %) o expira el tiempo, cancela el resto y completa
+     *    con `marketBuy` (fallback taker), fusionando ambos tramos si hubo llenado parcial.
+     */
+    public async placeMakerFirstBuy(
+        symbol: string,
+        quoteAmount: number,
+        refPrice: number,
+        options: {
+            timeoutMs?: number;
+            pollMs?: number;
+            maxChasePct?: number;
+            clientOrderId?: string;
+        } = {}
+    ): Promise<Execution> {
+        const key = symbol.toUpperCase();
+        const timeoutMs = options.timeoutMs ?? 25_000;
+        const pollMs = options.pollMs ?? 2_000;
+        const maxChasePct = options.maxChasePct ?? 0.0005;
+        const baseCid = options.clientOrderId ?? newClientOrderId('BUY');
+        const filters = await this.getSymbolFilters(key);
+
+        let bidPrice = refPrice;
+        try {
+            const book = await this.getBookTicker(key);
+            bidPrice = book.bidPrice;
+        } catch {
+            bidPrice = refPrice;
+        }
+
+        const makerPriceNum = parseFloat(floorToStep(bidPrice, filters.tickSize));
+        const makerQtyStr = floorToStep(quoteAmount / makerPriceNum, filters.stepSize);
+        if (!isTradable(parseFloat(makerQtyStr), makerPriceNum, filters)) {
+            return this.marketBuy(key, quoteAmount, refPrice, baseCid);
+        }
+
+        let orderResp: any;
+        try {
+            orderResp = await this.placeLimitOrder(key, 'BUY', makerQtyStr, makerPriceNum, 'LIMIT_MAKER', baseCid);
+        } catch (error: any) {
+            if (isPostOnlyReject(error)) {
+                return this.marketBuy(key, quoteAmount, refPrice, newClientOrderId('BUY'));
+            }
+            throw error;
+        }
+
+        const orderId = Number(orderResp.orderId);
+        if (orderResp.status === 'FILLED') {
+            return this.toExecution(orderResp, filters);
+        }
+
+        let elapsed = 0;
+        let lastOrder = orderResp;
+        while (elapsed < timeoutMs) {
+            const wait = Math.min(pollMs, timeoutMs - elapsed);
+            await this.sleep(wait);
+            elapsed += wait;
+
+            try {
+                const polled = await this.getOrder(key, orderId);
+                if (polled) lastOrder = polled;
+                if (lastOrder.status === 'FILLED') {
+                    const trades = await this.getMyTrades(key, { orderId });
+                    return trades.length
+                        ? this.tradesToExecution(key, trades, lastOrder)
+                        : this.toExecution(lastOrder, filters);
+                }
+                if (['CANCELED', 'REJECTED', 'EXPIRED'].includes(lastOrder.status)) break;
+            } catch {
+                // error transitorio consultando la orden: continúa hasta agotar ventana
+            }
+
+            try {
+                const book = await this.getBookTicker(key);
+                if (book.askPrice > makerPriceNum * (1 + maxChasePct)) {
+                    break; // el precio se escapó: pasar al fallback taker
+                }
+            } catch {
+                // sin bookTicker en este ciclo: seguir esperando el timeout
+            }
+        }
+
+        // Cancelar lo pendiente en el libro
+        try {
+            await this.cancelOrder(key, orderId);
+        } catch (error: any) {
+            if (binanceError(error).code !== -2011) {
+                console.warn(`[MAKER] Error cancelando ${key} #${orderId}: ${binanceError(error).msg}`);
+            }
+        }
+
+        const finalOrder = (await this.getOrder(key, orderId)) ?? lastOrder;
+        const filledQty = parseFloat(finalOrder?.executedQty ?? '0');
+        let makerExec: Execution | null = null;
+        if (filledQty > 0) {
+            const trades = await this.getMyTrades(key, { orderId });
+            makerExec = trades.length
+                ? await this.tradesToExecution(key, trades, finalOrder)
+                : await this.toExecution(finalOrder, filters);
+        }
+
+        if (finalOrder?.status === 'FILLED' && makerExec) return makerExec;
+
+        const spentQuote = makerExec?.quoteQty ?? 0;
+        const remainingQuote = quoteAmount - spentQuote;
+        const liveRef = await this.getPrice(key).catch(() => refPrice);
+        const minRem = Math.max(filters.minNotional * 1.02, 5);
+        if (remainingQuote < minRem) {
+            if (makerExec && makerExec.executedQty > 0) return makerExec;
+            return this.marketBuy(key, quoteAmount, liveRef, newClientOrderId('BUY'));
+        }
+
+        const fallbackExec = await this.marketBuy(key, remainingQuote, liveRef, newClientOrderId('BUY'));
+        return makerExec ? mergeExecutions([makerExec, fallbackExec]) : fallbackExec;
     }
 }
