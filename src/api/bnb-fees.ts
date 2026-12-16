@@ -17,14 +17,23 @@ interface BnbRest {
     getFreeBalances(): Promise<Map<string, number>>;
     getPrice(symbol: string): Promise<number>;
     getBnbBurnStatus?(): Promise<{ spotBNBBurn: boolean }>;
+    marketBuy?(symbol: string, quoteAmount: number, refPrice: number): Promise<Execution>;
 }
 
 export class BnbFeeMonitor {
     private lowBalanceAlerted = false;
     private wrongAssetAlerted = false;
+    private lastTopUpAt = 0;
 
     constructor(private rest: BnbRest, private notify: (message: string) => void,
-                private options: { enabled: boolean; market: string; minUsdt?: number }) {}
+                private options: {
+                    enabled: boolean;
+                    market: string;
+                    minUsdt?: number;
+                    autoTopUpUsdt?: number;
+                    topUpCooldownMs?: number;
+                    reserveUsdt?: number;
+                }) {}
 
     get enabled(): boolean {
         return this.options.enabled;
@@ -34,14 +43,39 @@ export class BnbFeeMonitor {
     public async checkBalance(): Promise<number | null> {
         if (!this.enabled) return null;
         let bnbUsdt: number;
+        let freeUsdt = 0;
+        let bnbPrice = 0;
         try {
-            const free = (await this.rest.getFreeBalances()).get('BNB') ?? 0;
-            bnbUsdt = free > 0 ? free * await this.rest.getPrice('BNBUSDT') : 0;
+            const balances = await this.rest.getFreeBalances();
+            const free = balances.get('BNB') ?? 0;
+            freeUsdt = balances.get('USDT') ?? 0;
+            if (free > 0 || (this.options.autoTopUpUsdt ?? 0) > 0) {
+                bnbPrice = await this.rest.getPrice('BNBUSDT');
+            }
+            bnbUsdt = free > 0 ? free * bnbPrice : 0;
         } catch (error: any) {
             console.warn(`[BNB] No se pudo leer el saldo de BNB: ${error?.message ?? error}`);
             return null;
         }
         const min = this.options.minUsdt ?? BNB_MIN_USDT;
+        const topUp = this.options.autoTopUpUsdt ?? 0;
+        const cooldown = this.options.topUpCooldownMs ?? 60 * 60 * 1000;
+        const reserve = this.options.reserveUsdt ?? 15;
+        if (bnbUsdt < min && topUp > 0 && this.rest.marketBuy && bnbPrice > 0
+            && freeUsdt >= topUp + reserve && (Date.now() - this.lastTopUpAt >= cooldown)) {
+            this.lastTopUpAt = Date.now();
+            try {
+                const exec = await this.rest.marketBuy('BNBUSDT', topUp, bnbPrice);
+                bnbUsdt += exec.quoteQty;
+                this.lowBalanceAlerted = false;
+                console.log(`[BNB] Auto-recarga de ${exec.quoteQty.toFixed(2)} USDT en BNB (${exec.executedQty} BNB).`);
+                this.notify(`🟡 <b>BNB AUTO-RECARGADO:</b> comprados ${exec.quoteQty.toFixed(2)} USDT de BNB ` +
+                    `(${this.options.market}) para mantener el descuento del 25 % en comisiones.`);
+                return bnbUsdt;
+            } catch (error: any) {
+                console.warn(`[BNB] Falló la auto-recarga de BNB: ${error?.message ?? error}`);
+            }
+        }
         if (bnbUsdt < min && !this.lowBalanceAlerted) {
             this.lowBalanceAlerted = true;
             console.warn(`[BNB] Saldo de BNB bajo: ${bnbUsdt.toFixed(2)} USDT (mínimo ${min} USDT).`);

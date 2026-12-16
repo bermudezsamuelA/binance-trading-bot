@@ -8,7 +8,7 @@ import { TelegramClient, escapeHtml } from './telegram-client';
 import { config } from '../config/env';
 import {
     EntryCost, Execution, SymbolFilters, floorToStep, formatPrice, formatQty, formatUsdt, isTradable,
-    mergeExecutions, netPnl, partialNetPnl, sellableQuantity, soldQuantity, splitPartialQuantity
+    mergeExecutions, netPnl, parseExecution, partialNetPnl, sellableQuantity, soldQuantity, splitPartialQuantity
 } from './execution';
 
 // Tras un error de orden no se intenta otra compra del mismo simbolo durante este tiempo.
@@ -79,6 +79,10 @@ export interface Position extends EntryCost {
     filterRejections?: number;
     // Recuperada del ledger sin poder verificarla en Binance al arrancar: no se gestiona hasta verificarla
     startupCheckPending?: boolean;
+    // Orden TP LIMIT GTC descansando en el libro de Binance (Sugerencia 3: Maker-First)
+    tpLimitOrderId?: number;
+    // Número de renovaciones sin comisión (Zero-Fee Rollover cada 72 h, Sugerencia 2)
+    rollovers?: number;
 }
 
 interface Tick {
@@ -117,6 +121,8 @@ interface BuyIntent {
     stopLoss: number;
     quoteUsdt?: number;
     exitPlan?: ExitPlanConfig;
+    makerFirst?: boolean;
+    tpLimitNative?: boolean;
 }
 
 // Resultado de vender lo que falta: nota para el motivo y motivo si no se vendió nada
@@ -130,7 +136,8 @@ interface SaleOutcome {
 
 type RestApi = Pick<BinanceRestClient,
     'getSymbolFilters' | 'invalidateSymbolFilters' | 'marketBuy' | 'marketSell' | 'getFreeBalances' | 'getPrice' |
-    'getAvgPrice' | 'lookupOrder' | 'getOrder' | 'getMyTrades' | 'tradesToExecution'>;
+    'getAvgPrice' | 'lookupOrder' | 'getOrder' | 'getMyTrades' | 'tradesToExecution'> & Partial<Pick<BinanceRestClient,
+    'placeMakerFirstBuy' | 'placeTakeProfitLimit' | 'cancelOrder'>>;
 
 export interface SocketLike {
     on(event: string, listener: (...args: any[]) => any): unknown;
@@ -151,6 +158,27 @@ export interface WSClientDeps {
     earn?: { ensureFunds(quote: number): Promise<boolean>; sweep(): Promise<number> };
     // Señales de la v3 (modo V3_TESTNET, solo testnet): Python las calcula y Node las consulta cada pollMs
     v3?: { pollMs: number };
+    // Modo MULTITF_LIVE (2d+3e+11b): motor cross-sectional sincronizado (1m -> 1h -> 1D) con Maker-First y Zero-Fee Rollover
+    multitf?: { enabled: boolean; makerFirst?: boolean };
+}
+
+/** Acción de cartera emitida por el motor cross-sectional 2d+3e+11b en Python. */
+export interface MultitfAction {
+    action: 'BUY' | 'ROLLOVER' | 'PROTECTIVE_EXIT' | 'TIME_EXIT' | 'TP_FILLED';
+    symbol: string;
+    open_time: number;
+    quote_usdt?: number;
+    entry_price?: number;
+    tp_price?: number;
+    new_tp_price?: number;
+    tp_pct?: number;
+    ref_price?: number;
+    reason?: string;
+    maker_first?: boolean;
+    tp_limit_native?: boolean;
+    rollovers?: number;
+    cusum_alert?: boolean;
+    cusum?: number;
 }
 
 /** Señal de la v3 que entrega Python: niveles en fracción del precio de entrada (se aplican al precio de la testnet). */
@@ -194,6 +222,7 @@ export class BinanceWSClient {
     private bnb: WSClientDeps['bnb'];
     private earn: WSClientDeps['earn'];
     private v3: WSClientDeps['v3'];
+    private multitf: WSClientDeps['multitf'];
     private v3Timer: ReturnType<typeof setInterval> | null = null;
     private v3Busy = false;
     private createSocket: WSClientDeps['createSocket'];
@@ -242,6 +271,7 @@ export class BinanceWSClient {
         this.bnb = deps.bnb;
         this.earn = deps.earn;
         this.v3 = deps.v3;
+        this.multitf = deps.multitf;
         this.sleep = deps.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
         // Velas de la temporalidad que evalua la estrategia: la da Python en el handshake (config.KLINE_INTERVAL)
         const streams = roster.map(symbol => `${symbol.toLowerCase()}@kline_${deps.klineInterval ?? '15m'}`).join('/');
@@ -314,6 +344,133 @@ export class BinanceWSClient {
         position.exitTrigger = price;
         console.log(`\n[V3] ${symbol}: cumplió la barrera de tiempo; se vende a mercado (precio ${price}).`);
         await this.manageExistingPosition(symbol, price, Math.floor(Date.now() / 900_000) * 900_000);
+    }
+
+    /**
+     * Ejecuta las acciones atómicas de cartera emitidas por el motor cross-sectional 2d+3e+11b:
+     * - BUY: entrada Maker-First (LIMIT_MAKER Post-Only + fallback) y TP LIMIT nativo en el libro.
+     * - ROLLOVER: extiende la posición 72 h SIN vender ni recomprar (0 % comisión extra) y refresca TP LIMIT.
+     * - PROTECTIVE_EXIT / TIME_EXIT: cancela TP LIMIT descansando en libro (comprobando si ya se llenó) y cierra.
+     */
+    public async handleMultitfActions(actions: MultitfAction[]) {
+        for (const act of actions ?? []) {
+            const symbol = String(act?.symbol ?? '').toUpperCase();
+            if (!symbol) continue;
+            if (act.cusum_alert) {
+                this.notify(`⚠️ <b>ALERTA DRIFT CUSUM (${symbol}):</b> desviación acumulada ${act.cusum ?? '?'}. Revisar rendimiento vs backtest.`);
+            }
+            if (act.action === 'BUY') {
+                if (!this.canOpenPosition(symbol, act.open_time)) continue;
+                let price = Number(act.entry_price);
+                if (!Number.isFinite(price) || !(price > 0)) {
+                    try { price = await this.rest.getPrice(symbol); } catch { continue; }
+                }
+                const tp = Number.isFinite(act.tp_price) && Number(act.tp_price) > price
+                    ? Number(act.tp_price)
+                    : (Number.isFinite(act.tp_pct) && Number(act.tp_pct) > 0 ? price * (1 + Number(act.tp_pct)) : Infinity);
+                await this.openPosition(symbol, {
+                    action: 'BUY',
+                    entry_price: price,
+                    take_profit: tp,
+                    stop_loss: -Infinity,
+                    quote_usdt: act.quote_usdt,
+                    maker_first: act.maker_first ?? (this.multitf?.makerFirst !== false),
+                    tp_limit_native: act.tp_limit_native ?? true,
+                });
+            } else if (act.action === 'ROLLOVER') {
+                await this.multitfRollover(symbol, act);
+            } else if (act.action === 'PROTECTIVE_EXIT' || act.action === 'TIME_EXIT') {
+                await this.multitfForcedExit(symbol, act);
+            }
+        }
+    }
+
+    private async multitfRollover(symbol: string, act: MultitfAction) {
+        const position = this.activePositions.get(symbol);
+        if (!position || position.exitReason !== undefined || this.closing.has(symbol)) return;
+        const newTp = Number(act.new_tp_price);
+        if (!Number.isFinite(newTp) || !(newTp > 0)) return;
+
+        // Si había un TP LIMIT anterior descansando en el libro, se cancela antes de actualizar al nuevo nivel
+        if (position.tpLimitOrderId !== undefined && this.rest.cancelOrder) {
+            try {
+                await this.rest.cancelOrder(symbol, position.tpLimitOrderId);
+            } catch (error: any) {
+                if (binanceError(error).code === -2011) {
+                    const settled = await this.trySettleNativeTp(symbol, position);
+                    if (settled) return;
+                }
+            }
+            delete position.tpLimitOrderId;
+        }
+
+        position.takeProfit = newTp;
+        position.rollovers = (position.rollovers ?? 0) + 1;
+
+        if (this.rest.placeTakeProfitLimit) {
+            try {
+                const filters = await this.rest.getSymbolFilters(symbol);
+                const qty = sellableQuantity(position.netQuantity, filters);
+                if (parseFloat(qty) > 0) {
+                    const tpOrder = await this.rest.placeTakeProfitLimit(symbol, qty, newTp);
+                    position.tpLimitOrderId = tpOrder.orderId;
+                }
+            } catch (error: any) {
+                console.warn(`[MULTITF] ${symbol}: no se pudo reponer TP LIMIT tras rollover: ${binanceError(error).msg}`);
+            }
+        }
+
+        console.log(`[MULTITF] ${symbol}: ROLLOVER #${position.rollovers} sin comisión -> nuevo TP ${newTp}`);
+        this.notify(`🔄 <b>ROLLOVER SIN COMISIÓN: ${symbol}</b> (#${position.rollovers})\n🎯 Nuevo TP LIMIT: $${newTp.toFixed(4)}`);
+    }
+
+    private async multitfForcedExit(symbol: string, act: MultitfAction) {
+        const position = this.activePositions.get(symbol);
+        if (!position || position.exitReason !== undefined || this.closing.has(symbol)) return;
+
+        // Cancelar primero la orden TP LIMIT en el libro para liberar el saldo base antes de vender a mercado
+        if (position.tpLimitOrderId !== undefined && this.rest.cancelOrder) {
+            try {
+                await this.rest.cancelOrder(symbol, position.tpLimitOrderId);
+            } catch (error: any) {
+                if (binanceError(error).code === -2011) {
+                    const settled = await this.trySettleNativeTp(symbol, position);
+                    if (settled) return;
+                }
+            }
+            delete position.tpLimitOrderId;
+        }
+
+        const price = await this.currentPrice(symbol, Number(act.ref_price ?? position.entryPrice));
+        position.exitReason = act.reason ?? (act.action === 'PROTECTIVE_EXIT' ? 'SALIDA DE PROTECCIÓN 🛡️' : 'BARRERA DE TIEMPO 72H ⏱️');
+        position.exitTrigger = price;
+        await this.manageExistingPosition(symbol, price, act.open_time);
+    }
+
+    /** Si el TP LIMIT nativo ya se llenó en Binance, registra el cierre exacto (0 % slippage) y avisa a Python. */
+    private async trySettleNativeTp(symbol: string, position: Position): Promise<boolean> {
+        if (position.tpLimitOrderId === undefined || this.closing.has(symbol)) return false;
+        try {
+            const ord = await this.rest.getOrder(symbol, position.tpLimitOrderId);
+            if (!ord || ord.status !== 'FILLED') return false;
+            this.closing.add(symbol);
+            try {
+                const filters = await this.rest.getSymbolFilters(symbol);
+                const trades = await this.rest.getMyTrades(symbol, { orderId: position.tpLimitOrderId });
+                const exec = trades.length
+                    ? await this.rest.tradesToExecution(symbol, trades, ord)
+                    : parseExecution(ord, filters.baseAsset, filters.quoteAsset, {});
+                position.exitParts = [...(position.exitParts ?? []), exec];
+                delete position.tpLimitOrderId;
+                await this.finishClose(symbol, position, filters, 'TAKE PROFIT LIMIT 🎯', { note: '', noSaleReason: '' }, null);
+                await this.brain.ask('multitf_tp_filled', { symbol, fill_price: exec.avgPrice }).catch(() => {});
+                return true;
+            } finally {
+                this.closing.delete(symbol);
+            }
+        } catch {
+            return false;
+        }
     }
 
     /** Si el WebSocket lleva STALE_SOCKET_MS sin mensajes ni pings, se corta: el evento 'close' reconecta. */
@@ -421,6 +578,17 @@ export class BinanceWSClient {
             volume: parseFloat(kline.v),
             taker_buy: parseFloat(kline.V)  // volumen comprador agresivo: lo usa el meta-etiquetado en sombra
         };
+        if (this.multitf?.enabled) {
+            try {
+                const reply = await this.brain.ask('multitf_kline_1m', { symbol, ...marketData });
+                if (Array.isArray(reply?.actions) && reply.actions.length) {
+                    await this.handleMultitfActions(reply.actions as MultitfAction[]);
+                }
+            } catch (error: any) {
+                console.error(`[MULTITF] Error enviando vela 1m de ${symbol}:`, error?.message ?? error);
+            }
+            return;
+        }
         await this.evaluateNewTrade(symbol, marketData, data.E);
     }
 
@@ -431,6 +599,12 @@ export class BinanceWSClient {
         if (position.startupCheckPending && !(await this.retryStartupCheck(symbol, position))) return;
         const hitTp = currentPrice >= position.takeProfit;
         const hitSl = currentPrice <= position.stopLoss;
+        // Si hay una orden TP LIMIT nativa en el libro y el precio llegó al objetivo, verificar si ya se llenó
+        if (position.tpLimitOrderId !== undefined && hitTp && position.exitReason === undefined) {
+            if (await this.trySettleNativeTp(symbol, position)) return;
+            // Sigue descansando en el libro: no disparar venta MARKET duplicada
+            return;
+        }
         // Una salida ya decidida (venta fallida o a medias) se completa con cualquier precio, con su motivo y nivel
         if (position.exitReason === undefined && !hitTp && !hitSl) return;
 
@@ -664,7 +838,9 @@ private async executePartialClose(
             takeProfit: signal.take_profit,
             stopLoss: signal.stop_loss,
             quoteUsdt: orderQuoteUsdt,
-            exitPlan: signal.exit_plan
+            exitPlan: signal.exit_plan,
+            makerFirst: Boolean(signal.maker_first ?? this.multitf?.makerFirst),
+            tpLimitNative: Boolean(signal.tp_limit_native ?? this.multitf?.enabled),
         };
 
         let filters: SymbolFilters;
@@ -688,7 +864,9 @@ private async executePartialClose(
         let exec: Execution;
         let adopted = false;
         try {
-            exec = await this.rest.marketBuy(symbol, orderQuoteUsdt, signal.entry_price, intent.clientOrderId);
+            exec = (intent.makerFirst && this.rest.placeMakerFirstBuy)
+                ? await this.rest.placeMakerFirstBuy(symbol, orderQuoteUsdt, signal.entry_price, { clientOrderId: intent.clientOrderId })
+                : await this.rest.marketBuy(symbol, orderQuoteUsdt, signal.entry_price, intent.clientOrderId);
         } catch (error: any) {
             if (!(error instanceof OrderStatusUnknownError || error instanceof OrderNotFoundError)) {
                 // Rechazada (4xx) o no enviada: la orden no existe en Binance
@@ -770,6 +948,21 @@ private async executePartialClose(
         const ticks = this.pendingEntries.get(symbol) ?? [];
         this.pendingEntries.delete(symbol);
         this.activePositions.set(symbol, position);
+
+        // 2b. En modo Maker-First con TP LIMIT nativo: colocar orden LIMIT de venta descansando en el libro
+        if (intent.tpLimitNative && this.rest.placeTakeProfitLimit
+            && Number.isFinite(position.takeProfit) && position.takeProfit < Infinity) {
+            try {
+                const tpQty = sellableQuantity(position.netQuantity, filters);
+                if (parseFloat(tpQty) > 0) {
+                    const tpOrder = await this.rest.placeTakeProfitLimit(symbol, tpQty, position.takeProfit);
+                    position.tpLimitOrderId = tpOrder.orderId;
+                    console.log(`[TP LIMIT] ${symbol}: orden #${tpOrder.orderId} colocada en el libro @ ${formatPrice(position.takeProfit, filters.tickSize)}.`);
+                }
+            } catch (error: any) {
+                console.warn(`[TP LIMIT] ${symbol}: no se pudo colocar TP nativo (se vigila por WS): ${binanceError(error).msg}`);
+            }
+        }
 
         const px = (value: number) => formatPrice(value, filters.tickSize);
         const signalText = intent.signalPrice !== null ? px(intent.signalPrice) : '?';

@@ -3,8 +3,9 @@ import os
 
 ACTIVE_ROSTER = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "DOGEUSDT"]
 
-# Mapa completo de milisegundos por temporalidad (soporta 5m y 1d para CustomFractalStrategy)
+# Mapa completo de milisegundos por temporalidad (soporta 1m para MULTITF_LIVE y 5m/1d para CustomFractalStrategy)
 INTERVAL_TO_MS = {
+    "1m": 60 * 1000,
     "5m": 5 * 60 * 1000,
     "15m": 15 * 60 * 1000,
     "1h": 60 * 60 * 1000,
@@ -75,6 +76,16 @@ META_SHADOW = True
 # (v3_research/shadow/v3_trader.py) con TP/SL en porcentaje y la barrera de 384 velas, y deja de usar las estrategias
 # de Bollinger. Sirve para medir ejecucion real (fills, comisiones, deslizamiento), no la calidad de la senal.
 V3_TESTNET = BINANCE_MARKET == "testnet" and os.environ.get("V3_TESTNET", "").strip().lower() in ("1", "true", "yes", "si")
+
+# Modo MULTITF_LIVE (estrategia vigente 2d+3e+11b en produccion/testnet): motor cross-sectional sincronizado
+# sobre las 6 monedas (1m -> 1h -> 1D), Maker-First, TP LIMIT nativo, Zero-Fee Rollover 72 h y riesgo MTM.
+MULTITF_LIVE = os.environ.get("MULTITF_LIVE", "").strip().lower() in ("1", "true", "yes", "si")
+MULTITF_ROSTER = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT", "DOGEUSDT"]
+MULTITF_MODELS_DIR = os.environ.get(
+    "MULTITF_MODELS_DIR",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "multitf", "models"),
+)
+BNB_AUTO_TOPUP_USDT = float(os.environ.get("BNB_AUTO_TOPUP_USDT", "0"))
 # Parametros globales por defecto para custom_strategies/ (Modulos 1, 2 y 3)
 CUSTOM_INITIAL_CAPITAL = float(os.environ.get("CUSTOM_INITIAL_CAPITAL", "5000.0"))
 CUSTOM_RISK_PCT = float(os.environ.get("CUSTOM_RISK_PCT", "0.05"))

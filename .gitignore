@@ -16,3 +16,10 @@ binance-research/analogos/output_*.log
 binance-research/analogos/__pycache__/
 binance-research/extremos/output_*.log
 binance-research/extremos/__pycache__/
+binance-research/pullback/output_*.log
+binance-research/pullback/__pycache__/
+
+# Multitf: caches de predicciones y modelos mensuales entrenados localmente
+binance-research/multitf/output/cache_prod/
+binance-research/multitf/models/
+binance-research/multitf/__pycache__/

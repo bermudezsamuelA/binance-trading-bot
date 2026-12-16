@@ -1,0 +1,5894 @@
+{
+  "main6": {
+    "tag": "main6",
+    "source": "1m_npy",
+    "coins": [
+      "BTC",
+      "ETH",
+      "BNB",
+      "XRP",
+      "SOL",
+      "DOGE"
+    ],
+    "data_start": "2020-08-11 06:00:00",
+    "data_end": "2026-12-13 16:00:00",
+    "eval_start": "2023-01-01",
+    "pbo": {
+      "pbo": 0.457,
+      "n_splits": 70,
+      "median_logit": 0.693
+    },
+    "bag_ic_mean_72h": 0.0574,
+    "bag_ic_mean_24h": 0.0305,
+    "oof_ic_mean_72h": 0.0344,
+    "oof_ic_mean_24h": 0.0298,
+    "variants": {
+      "7e_legacy": {
+        "config": "7e_legacy",
+        "open_at_end": 0,
+        "total_return_pct": 358.42,
+        "total_pnl_usdt": 3584.15,
+        "final_equity_usdt": 4584.15,
+        "trades_count": 421,
+        "win_rate_pct": 54.2,
+        "avg_net_pct": 2.318,
+        "total_rollovers": 97,
+        "dd_monthly_pct": -9.58,
+        "dd_hourly_mtm_pct": -16.73,
+        "months_pos": 26,
+        "months_total": 48,
+        "t_day": 3.56,
+        "by_reason": {
+          "TP_LIMIT": 62,
+          "TIME_EXIT": 341,
+          "PROTECTIVE_EXIT": 18
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 67.93,
+            "pnl_usdt": 728.66,
+            "trades": 154,
+            "win_rate_pct": 52.6,
+            "avg_net_pct": 2.218,
+            "rollovers": 24,
+            "months_pos": 8,
+            "months_neg": 3,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -7.63
+          },
+          "2024": {
+            "return_pct": 142.29,
+            "pnl_usdt": 2338.26,
+            "trades": 114,
+            "win_rate_pct": 65.8,
+            "avg_net_pct": 4.792,
+            "rollovers": 63,
+            "months_pos": 8,
+            "months_neg": 4,
+            "months_flat": 0,
+            "months_total": 12,
+            "dd_hourly_pct": -15.86
+          },
+          "2025": {
+            "return_pct": 7.02,
+            "pnl_usdt": 287.78,
+            "trades": 96,
+            "win_rate_pct": 49.0,
+            "avg_net_pct": 0.528,
+            "rollovers": 8,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -16.73
+          },
+          "2026": {
+            "return_pct": 5.27,
+            "pnl_usdt": 229.44,
+            "trades": 57,
+            "win_rate_pct": 43.9,
+            "avg_net_pct": 0.657,
+            "rollovers": 2,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -13.09
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 19.18,
+            "pnl_usdt": 185.68,
+            "trades": 18,
+            "win_rate_pct": 66.7
+          },
+          "2023-02": {
+            "return_pct": -1.36,
+            "pnl_usdt": -11.78,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-03": {
+            "return_pct": 10.73,
+            "pnl_usdt": 111.55,
+            "trades": 16,
+            "win_rate_pct": 50.0
+          },
+          "2023-04": {
+            "return_pct": 0.22,
+            "pnl_usdt": 32.75,
+            "trades": 26,
+            "win_rate_pct": 53.8
+          },
+          "2023-05": {
+            "return_pct": -2.68,
+            "pnl_usdt": -48.59,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2023-06": {
+            "return_pct": -1.77,
+            "pnl_usdt": -22.48,
+            "trades": 4,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 6.56,
+            "pnl_usdt": 96.58,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.98,
+            "pnl_usdt": 11.55,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 5.52,
+            "pnl_usdt": 45.87,
+            "trades": 14,
+            "win_rate_pct": 64.3
+          },
+          "2023-11": {
+            "return_pct": 1.41,
+            "pnl_usdt": 28.79,
+            "trades": 25,
+            "win_rate_pct": 36.0
+          },
+          "2023-12": {
+            "return_pct": 15.81,
+            "pnl_usdt": 298.75,
+            "trades": 25,
+            "win_rate_pct": 68.0
+          },
+          "2024-01": {
+            "return_pct": -1.15,
+            "pnl_usdt": -68.61,
+            "trades": 9,
+            "win_rate_pct": 44.4
+          },
+          "2024-02": {
+            "return_pct": 10.05,
+            "pnl_usdt": 180.48,
+            "trades": 18,
+            "win_rate_pct": 77.8
+          },
+          "2024-03": {
+            "return_pct": 29.88,
+            "pnl_usdt": 442.66,
+            "trades": 16,
+            "win_rate_pct": 62.5
+          },
+          "2024-04": {
+            "return_pct": 0.2,
+            "pnl_usdt": 84.97,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2024-05": {
+            "return_pct": 4.38,
+            "pnl_usdt": 113.42,
+            "trades": 9,
+            "win_rate_pct": 77.8
+          },
+          "2024-06": {
+            "return_pct": 0.16,
+            "pnl_usdt": 4.06,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -0.29,
+            "pnl_usdt": -2.47,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-08": {
+            "return_pct": -2.98,
+            "pnl_usdt": -78.45,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -1.07,
+            "pnl_usdt": -5.29,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 5.55,
+            "pnl_usdt": 111.69,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2024-11": {
+            "return_pct": 50.27,
+            "pnl_usdt": 1169.53,
+            "trades": 21,
+            "win_rate_pct": 71.4
+          },
+          "2024-12": {
+            "return_pct": 7.83,
+            "pnl_usdt": 386.27,
+            "trades": 17,
+            "win_rate_pct": 76.5
+          },
+          "2025-01": {
+            "return_pct": 5.24,
+            "pnl_usdt": 226.84,
+            "trades": 11,
+            "win_rate_pct": 63.6
+          },
+          "2025-02": {
+            "return_pct": -2.5,
+            "pnl_usdt": 51.55,
+            "trades": 7,
+            "win_rate_pct": 57.1
+          },
+          "2025-03": {
+            "return_pct": 6.18,
+            "pnl_usdt": 88.21,
+            "trades": 17,
+            "win_rate_pct": 41.2
+          },
+          "2025-04": {
+            "return_pct": 0.45,
+            "pnl_usdt": -9.42,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2025-05": {
+            "return_pct": -3.04,
+            "pnl_usdt": 53.17,
+            "trades": 13,
+            "win_rate_pct": 46.2
+          },
+          "2025-06": {
+            "return_pct": -0.22,
+            "pnl_usdt": -169.09,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 3.35,
+            "pnl_usdt": 230.82,
+            "trades": 22,
+            "win_rate_pct": 59.1
+          },
+          "2025-08": {
+            "return_pct": -2.75,
+            "pnl_usdt": -208.82,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": -1.09,
+            "pnl_usdt": -47.27,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-10": {
+            "return_pct": 2.55,
+            "pnl_usdt": 86.43,
+            "trades": 8,
+            "win_rate_pct": 50.0
+          },
+          "2025-11": {
+            "return_pct": -0.86,
+            "pnl_usdt": -14.64,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.28,
+            "pnl_usdt": 12.19,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-02": {
+            "return_pct": 0.65,
+            "pnl_usdt": 28.25,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": -0.33,
+            "pnl_usdt": -14.72,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 1.63,
+            "pnl_usdt": 37.08,
+            "trades": 4,
+            "win_rate_pct": 50.0
+          },
+          "2026-05": {
+            "return_pct": -0.26,
+            "pnl_usdt": -13.62,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2026-06": {
+            "return_pct": -1.45,
+            "pnl_usdt": -28.15,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-07": {
+            "return_pct": 0.19,
+            "pnl_usdt": 8.49,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-08": {
+            "return_pct": 15.64,
+            "pnl_usdt": 685.88,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2026-09": {
+            "return_pct": -2.47,
+            "pnl_usdt": -144.03,
+            "trades": 7,
+            "win_rate_pct": 14.3
+          },
+          "2026-10": {
+            "return_pct": -3.83,
+            "pnl_usdt": -170.59,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2026-11": {
+            "return_pct": -3.6,
+            "pnl_usdt": -171.35,
+            "trades": 7,
+            "win_rate_pct": 0.0
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "2d3e11b_legacy": {
+        "config": "2d3e11b_legacy",
+        "open_at_end": 0,
+        "total_return_pct": 373.66,
+        "total_pnl_usdt": 3736.62,
+        "final_equity_usdt": 4736.62,
+        "trades_count": 400,
+        "win_rate_pct": 54.0,
+        "avg_net_pct": 2.488,
+        "total_rollovers": 92,
+        "dd_monthly_pct": -6.3,
+        "dd_hourly_mtm_pct": -16.73,
+        "months_pos": 25,
+        "months_total": 48,
+        "t_day": 3.69,
+        "by_reason": {
+          "TP_LIMIT": 62,
+          "TIME_EXIT": 324,
+          "PROTECTIVE_EXIT": 14
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 61.25,
+            "pnl_usdt": 654.71,
+            "trades": 151,
+            "win_rate_pct": 50.3,
+            "avg_net_pct": 2.091,
+            "rollovers": 25,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -7.61
+          },
+          "2024": {
+            "return_pct": 145.57,
+            "pnl_usdt": 2303.03,
+            "trades": 112,
+            "win_rate_pct": 65.2,
+            "avg_net_pct": 4.976,
+            "rollovers": 59,
+            "months_pos": 8,
+            "months_neg": 4,
+            "months_flat": 0,
+            "months_total": 12,
+            "dd_hourly_pct": -15.86
+          },
+          "2025": {
+            "return_pct": 9.65,
+            "pnl_usdt": 383.96,
+            "trades": 85,
+            "win_rate_pct": 50.6,
+            "avg_net_pct": 0.751,
+            "rollovers": 6,
+            "months_pos": 5,
+            "months_neg": 5,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -16.73
+          },
+          "2026": {
+            "return_pct": 9.1,
+            "pnl_usdt": 394.91,
+            "trades": 52,
+            "win_rate_pct": 46.2,
+            "avg_net_pct": 1.126,
+            "rollovers": 2,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -9.93
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 20.08,
+            "pnl_usdt": 204.3,
+            "trades": 19,
+            "win_rate_pct": 68.4
+          },
+          "2023-02": {
+            "return_pct": -1.91,
+            "pnl_usdt": -28.15,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2023-03": {
+            "return_pct": 9.64,
+            "pnl_usdt": 104.73,
+            "trades": 15,
+            "win_rate_pct": 46.7
+          },
+          "2023-04": {
+            "return_pct": -1.85,
+            "pnl_usdt": -0.18,
+            "trades": 24,
+            "win_rate_pct": 50.0
+          },
+          "2023-05": {
+            "return_pct": -2.49,
+            "pnl_usdt": -44.79,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2023-06": {
+            "return_pct": -1.77,
+            "pnl_usdt": -21.89,
+            "trades": 4,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 6.56,
+            "pnl_usdt": 94.02,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.98,
+            "pnl_usdt": 11.25,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 5.52,
+            "pnl_usdt": 44.65,
+            "trades": 14,
+            "win_rate_pct": 64.3
+          },
+          "2023-11": {
+            "return_pct": 1.6,
+            "pnl_usdt": 30.4,
+            "trades": 25,
+            "win_rate_pct": 36.0
+          },
+          "2023-12": {
+            "return_pct": 14.01,
+            "pnl_usdt": 260.37,
+            "trades": 24,
+            "win_rate_pct": 62.5
+          },
+          "2024-01": {
+            "return_pct": -1.52,
+            "pnl_usdt": -66.77,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2024-02": {
+            "return_pct": 10.33,
+            "pnl_usdt": 177.07,
+            "trades": 17,
+            "win_rate_pct": 82.4
+          },
+          "2024-03": {
+            "return_pct": 29.88,
+            "pnl_usdt": 424.5,
+            "trades": 16,
+            "win_rate_pct": 62.5
+          },
+          "2024-04": {
+            "return_pct": 0.21,
+            "pnl_usdt": 78.66,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2024-05": {
+            "return_pct": 4.32,
+            "pnl_usdt": 110.65,
+            "trades": 9,
+            "win_rate_pct": 77.8
+          },
+          "2024-06": {
+            "return_pct": 0.16,
+            "pnl_usdt": 3.89,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -0.29,
+            "pnl_usdt": -2.37,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-08": {
+            "return_pct": -2.98,
+            "pnl_usdt": -75.2,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -1.01,
+            "pnl_usdt": -23.23,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 5.57,
+            "pnl_usdt": 127.05,
+            "trades": 5,
+            "win_rate_pct": 60.0
+          },
+          "2024-11": {
+            "return_pct": 50.85,
+            "pnl_usdt": 1135.71,
+            "trades": 21,
+            "win_rate_pct": 71.4
+          },
+          "2024-12": {
+            "return_pct": 8.96,
+            "pnl_usdt": 413.06,
+            "trades": 17,
+            "win_rate_pct": 70.6
+          },
+          "2025-01": {
+            "return_pct": 5.24,
+            "pnl_usdt": 220.75,
+            "trades": 11,
+            "win_rate_pct": 63.6
+          },
+          "2025-02": {
+            "return_pct": -2.5,
+            "pnl_usdt": 50.16,
+            "trades": 7,
+            "win_rate_pct": 57.1
+          },
+          "2025-03": {
+            "return_pct": 9.54,
+            "pnl_usdt": 222.07,
+            "trades": 14,
+            "win_rate_pct": 50.0
+          },
+          "2025-04": {
+            "return_pct": 1.02,
+            "pnl_usdt": 45.48,
+            "trades": 3,
+            "win_rate_pct": 100.0
+          },
+          "2025-05": {
+            "return_pct": -3.24,
+            "pnl_usdt": 9.62,
+            "trades": 10,
+            "win_rate_pct": 40.0
+          },
+          "2025-06": {
+            "return_pct": -0.1,
+            "pnl_usdt": -159.6,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 0.9,
+            "pnl_usdt": 126.18,
+            "trades": 20,
+            "win_rate_pct": 55.0
+          },
+          "2025-08": {
+            "return_pct": -2.56,
+            "pnl_usdt": -199.44,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": -0.4,
+            "pnl_usdt": -17.15,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2025-10": {
+            "return_pct": 2.02,
+            "pnl_usdt": 85.88,
+            "trades": 8,
+            "win_rate_pct": 50.0
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.28,
+            "pnl_usdt": 12.15,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-02": {
+            "return_pct": 0.65,
+            "pnl_usdt": 28.17,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": -0.33,
+            "pnl_usdt": -14.68,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 1.63,
+            "pnl_usdt": 36.97,
+            "trades": 4,
+            "win_rate_pct": 50.0
+          },
+          "2026-05": {
+            "return_pct": -0.26,
+            "pnl_usdt": -13.58,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2026-06": {
+            "return_pct": -1.45,
+            "pnl_usdt": -28.06,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-07": {
+            "return_pct": 0.19,
+            "pnl_usdt": 8.47,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-08": {
+            "return_pct": 15.64,
+            "pnl_usdt": 683.83,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2026-09": {
+            "return_pct": -1.68,
+            "pnl_usdt": -85.07,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2026-10": {
+            "return_pct": -0.62,
+            "pnl_usdt": -32.87,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-11": {
+            "return_pct": -4.1,
+            "pnl_usdt": -200.41,
+            "trades": 9,
+            "win_rate_pct": 11.1
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "2d3e11b_oof_refit": {
+        "config": "2d3e11b_oof_refit",
+        "open_at_end": 0,
+        "total_return_pct": 195.7,
+        "total_pnl_usdt": 1957.0,
+        "final_equity_usdt": 2957.0,
+        "trades_count": 327,
+        "win_rate_pct": 56.3,
+        "avg_net_pct": 2.621,
+        "total_rollovers": 97,
+        "dd_monthly_pct": -9.66,
+        "dd_hourly_mtm_pct": -17.07,
+        "months_pos": 23,
+        "months_total": 48,
+        "t_day": 2.81,
+        "by_reason": {
+          "TP_LIMIT": 49,
+          "TIME_EXIT": 265,
+          "PROTECTIVE_EXIT": 13
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 27.34,
+            "pnl_usdt": 275.93,
+            "trades": 107,
+            "win_rate_pct": 56.1,
+            "avg_net_pct": 1.927,
+            "rollovers": 15,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -6.85
+          },
+          "2024": {
+            "return_pct": 69.26,
+            "pnl_usdt": 873.69,
+            "trades": 77,
+            "win_rate_pct": 66.2,
+            "avg_net_pct": 5.784,
+            "rollovers": 58,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -17.07
+          },
+          "2025": {
+            "return_pct": 15.86,
+            "pnl_usdt": 347.48,
+            "trades": 92,
+            "win_rate_pct": 51.1,
+            "avg_net_pct": 0.952,
+            "rollovers": 21,
+            "months_pos": 6,
+            "months_neg": 3,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -14.28
+          },
+          "2026": {
+            "return_pct": 18.42,
+            "pnl_usdt": 459.9,
+            "trades": 51,
+            "win_rate_pct": 51.0,
+            "avg_net_pct": 2.311,
+            "rollovers": 3,
+            "months_pos": 5,
+            "months_neg": 2,
+            "months_flat": 5,
+            "months_total": 12,
+            "dd_hourly_pct": -6.91
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.96,
+            "pnl_usdt": 36.0,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-02": {
+            "return_pct": -1.56,
+            "pnl_usdt": -22.47,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 5.14,
+            "pnl_usdt": 49.11,
+            "trades": 11,
+            "win_rate_pct": 54.5
+          },
+          "2023-04": {
+            "return_pct": 1.84,
+            "pnl_usdt": 28.06,
+            "trades": 20,
+            "win_rate_pct": 70.0
+          },
+          "2023-05": {
+            "return_pct": -1.5,
+            "pnl_usdt": -19.52,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2023-06": {
+            "return_pct": -0.11,
+            "pnl_usdt": -7.74,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 7.66,
+            "pnl_usdt": 90.38,
+            "trades": 11,
+            "win_rate_pct": 63.6
+          },
+          "2023-08": {
+            "return_pct": -4.63,
+            "pnl_usdt": -57.35,
+            "trades": 11,
+            "win_rate_pct": 27.3
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 5.14,
+            "pnl_usdt": 43.64,
+            "trades": 9,
+            "win_rate_pct": 66.7
+          },
+          "2023-11": {
+            "return_pct": 4.43,
+            "pnl_usdt": 59.94,
+            "trades": 15,
+            "win_rate_pct": 60.0
+          },
+          "2023-12": {
+            "return_pct": 5.77,
+            "pnl_usdt": 75.88,
+            "trades": 15,
+            "win_rate_pct": 66.7
+          },
+          "2024-01": {
+            "return_pct": -3.84,
+            "pnl_usdt": -51.5,
+            "trades": 8,
+            "win_rate_pct": 25.0
+          },
+          "2024-02": {
+            "return_pct": 13.03,
+            "pnl_usdt": 153.3,
+            "trades": 13,
+            "win_rate_pct": 100.0
+          },
+          "2024-03": {
+            "return_pct": 22.97,
+            "pnl_usdt": 249.86,
+            "trades": 17,
+            "win_rate_pct": 58.8
+          },
+          "2024-04": {
+            "return_pct": -9.14,
+            "pnl_usdt": -81.24,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2024-05": {
+            "return_pct": -0.03,
+            "pnl_usdt": -0.46,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-07": {
+            "return_pct": -0.55,
+            "pnl_usdt": -8.52,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 1.42,
+            "pnl_usdt": 41.8,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2024-11": {
+            "return_pct": 28.8,
+            "pnl_usdt": 383.09,
+            "trades": 15,
+            "win_rate_pct": 73.3
+          },
+          "2024-12": {
+            "return_pct": 7.32,
+            "pnl_usdt": 187.36,
+            "trades": 14,
+            "win_rate_pct": 85.7
+          },
+          "2025-01": {
+            "return_pct": 4.59,
+            "pnl_usdt": 104.63,
+            "trades": 9,
+            "win_rate_pct": 66.7
+          },
+          "2025-02": {
+            "return_pct": -4.2,
+            "pnl_usdt": -94.65,
+            "trades": 15,
+            "win_rate_pct": 33.3
+          },
+          "2025-03": {
+            "return_pct": 6.73,
+            "pnl_usdt": 145.32,
+            "trades": 15,
+            "win_rate_pct": 40.0
+          },
+          "2025-04": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-05": {
+            "return_pct": -1.24,
+            "pnl_usdt": -13.44,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-06": {
+            "return_pct": 0.01,
+            "pnl_usdt": -14.84,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 4.74,
+            "pnl_usdt": 144.78,
+            "trades": 19,
+            "win_rate_pct": 73.7
+          },
+          "2025-08": {
+            "return_pct": -0.93,
+            "pnl_usdt": -58.97,
+            "trades": 7,
+            "win_rate_pct": 14.3
+          },
+          "2025-09": {
+            "return_pct": 2.64,
+            "pnl_usdt": 62.47,
+            "trades": 9,
+            "win_rate_pct": 77.8
+          },
+          "2025-10": {
+            "return_pct": 2.98,
+            "pnl_usdt": 72.18,
+            "trades": 11,
+            "win_rate_pct": 54.5
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 0.95,
+            "pnl_usdt": 13.51,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-05": {
+            "return_pct": -1.35,
+            "pnl_usdt": -24.0,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-08": {
+            "return_pct": 14.29,
+            "pnl_usdt": 355.31,
+            "trades": 13,
+            "win_rate_pct": 76.9
+          },
+          "2026-09": {
+            "return_pct": 1.02,
+            "pnl_usdt": 29.1,
+            "trades": 22,
+            "win_rate_pct": 36.4
+          },
+          "2026-10": {
+            "return_pct": 0.07,
+            "pnl_usdt": 2.02,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-11": {
+            "return_pct": -2.18,
+            "pnl_usdt": -62.78,
+            "trades": 5,
+            "win_rate_pct": 0.0
+          },
+          "2026-12": {
+            "return_pct": 5.22,
+            "pnl_usdt": 146.73,
+            "trades": 5,
+            "win_rate_pct": 100.0
+          }
+        }
+      },
+      "2d3e11b_bag5_mf": {
+        "config": "2d3e11b_bag5_mf",
+        "open_at_end": 0,
+        "total_return_pct": 391.13,
+        "total_pnl_usdt": 3911.27,
+        "final_equity_usdt": 4911.27,
+        "trades_count": 368,
+        "win_rate_pct": 55.4,
+        "avg_net_pct": 2.753,
+        "total_rollovers": 99,
+        "dd_monthly_pct": -6.7,
+        "dd_hourly_mtm_pct": -17.21,
+        "months_pos": 26,
+        "months_total": 48,
+        "t_day": 3.66,
+        "by_reason": {
+          "TP_LIMIT": 56,
+          "TIME_EXIT": 295,
+          "PROTECTIVE_EXIT": 17
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 64.57,
+            "pnl_usdt": 669.05,
+            "trades": 143,
+            "win_rate_pct": 52.4,
+            "avg_net_pct": 2.224,
+            "rollovers": 26,
+            "months_pos": 9,
+            "months_neg": 2,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -9.8
+          },
+          "2024": {
+            "return_pct": 115.97,
+            "pnl_usdt": 1868.25,
+            "trades": 96,
+            "win_rate_pct": 61.5,
+            "avg_net_pct": 5.011,
+            "rollovers": 63,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -17.21
+          },
+          "2025": {
+            "return_pct": 20.82,
+            "pnl_usdt": 756.99,
+            "trades": 86,
+            "win_rate_pct": 54.7,
+            "avg_net_pct": 1.476,
+            "rollovers": 6,
+            "months_pos": 6,
+            "months_neg": 4,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -15.42
+          },
+          "2026": {
+            "return_pct": 14.37,
+            "pnl_usdt": 616.98,
+            "trades": 43,
+            "win_rate_pct": 53.5,
+            "avg_net_pct": 2.026,
+            "rollovers": 4,
+            "months_pos": 4,
+            "months_neg": 4,
+            "months_flat": 4,
+            "months_total": 12,
+            "dd_hourly_pct": -7.62
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 15.3,
+            "pnl_usdt": 158.15,
+            "trades": 15,
+            "win_rate_pct": 66.7
+          },
+          "2023-02": {
+            "return_pct": -1.92,
+            "pnl_usdt": -28.06,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2023-03": {
+            "return_pct": 10.02,
+            "pnl_usdt": 89.27,
+            "trades": 15,
+            "win_rate_pct": 40.0
+          },
+          "2023-04": {
+            "return_pct": 0.07,
+            "pnl_usdt": 38.77,
+            "trades": 23,
+            "win_rate_pct": 52.2
+          },
+          "2023-05": {
+            "return_pct": -2.5,
+            "pnl_usdt": -43.99,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2023-06": {
+            "return_pct": 0.45,
+            "pnl_usdt": 5.42,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 5.68,
+            "pnl_usdt": 84.82,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.66,
+            "pnl_usdt": 5.88,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 8.62,
+            "pnl_usdt": 79.26,
+            "trades": 12,
+            "win_rate_pct": 83.3
+          },
+          "2023-11": {
+            "return_pct": 1.39,
+            "pnl_usdt": 34.71,
+            "trades": 27,
+            "win_rate_pct": 37.0
+          },
+          "2023-12": {
+            "return_pct": 14.05,
+            "pnl_usdt": 244.81,
+            "trades": 22,
+            "win_rate_pct": 77.3
+          },
+          "2024-01": {
+            "return_pct": -2.88,
+            "pnl_usdt": -70.83,
+            "trades": 11,
+            "win_rate_pct": 36.4
+          },
+          "2024-02": {
+            "return_pct": 11.78,
+            "pnl_usdt": 201.37,
+            "trades": 17,
+            "win_rate_pct": 82.4
+          },
+          "2024-03": {
+            "return_pct": 29.44,
+            "pnl_usdt": 449.75,
+            "trades": 18,
+            "win_rate_pct": 66.7
+          },
+          "2024-04": {
+            "return_pct": -6.48,
+            "pnl_usdt": -86.66,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2024-05": {
+            "return_pct": -0.23,
+            "pnl_usdt": -5.06,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-06": {
+            "return_pct": 0.17,
+            "pnl_usdt": 3.58,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": 0.74,
+            "pnl_usdt": 15.96,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2024-08": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.23,
+            "pnl_usdt": -4.94,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 4.42,
+            "pnl_usdt": 110.52,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2024-11": {
+            "return_pct": 42.59,
+            "pnl_usdt": 871.42,
+            "trades": 22,
+            "win_rate_pct": 59.1
+          },
+          "2024-12": {
+            "return_pct": 9.9,
+            "pnl_usdt": 383.14,
+            "trades": 12,
+            "win_rate_pct": 75.0
+          },
+          "2025-01": {
+            "return_pct": 4.57,
+            "pnl_usdt": 176.1,
+            "trades": 12,
+            "win_rate_pct": 66.7
+          },
+          "2025-02": {
+            "return_pct": -0.31,
+            "pnl_usdt": 70.11,
+            "trades": 7,
+            "win_rate_pct": 57.1
+          },
+          "2025-03": {
+            "return_pct": 7.46,
+            "pnl_usdt": 197.8,
+            "trades": 17,
+            "win_rate_pct": 47.1
+          },
+          "2025-04": {
+            "return_pct": 1.47,
+            "pnl_usdt": 35.16,
+            "trades": 3,
+            "win_rate_pct": 100.0
+          },
+          "2025-05": {
+            "return_pct": -1.66,
+            "pnl_usdt": 76.81,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2025-06": {
+            "return_pct": 0.08,
+            "pnl_usdt": -117.29,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 8.86,
+            "pnl_usdt": 422.9,
+            "trades": 17,
+            "win_rate_pct": 64.7
+          },
+          "2025-08": {
+            "return_pct": -1.43,
+            "pnl_usdt": -132.37,
+            "trades": 2,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": -0.4,
+            "pnl_usdt": -17.23,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2025-10": {
+            "return_pct": 1.06,
+            "pnl_usdt": 45.01,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": 0.42,
+            "pnl_usdt": 18.06,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 1.5,
+            "pnl_usdt": 28.42,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-05": {
+            "return_pct": -0.71,
+            "pnl_usdt": 4.88,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.44,
+            "pnl_usdt": 19.13,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-08": {
+            "return_pct": 15.67,
+            "pnl_usdt": 671.07,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2026-09": {
+            "return_pct": -1.17,
+            "pnl_usdt": -46.15,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2026-10": {
+            "return_pct": -0.42,
+            "pnl_usdt": -21.78,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-11": {
+            "return_pct": -1.16,
+            "pnl_usdt": -56.65,
+            "trades": 12,
+            "win_rate_pct": 41.7
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "2d3e11b_bag5_mtm": {
+        "config": "2d3e11b_bag5_mtm",
+        "open_at_end": 0,
+        "total_return_pct": 299.0,
+        "total_pnl_usdt": 2989.97,
+        "final_equity_usdt": 3989.97,
+        "trades_count": 383,
+        "win_rate_pct": 52.5,
+        "avg_net_pct": 2.316,
+        "total_rollovers": 95,
+        "dd_monthly_pct": -8.21,
+        "dd_hourly_mtm_pct": -17.21,
+        "months_pos": 24,
+        "months_total": 48,
+        "t_day": 3.3,
+        "by_reason": {
+          "TP_LIMIT": 55,
+          "TIME_EXIT": 311,
+          "PROTECTIVE_EXIT": 17
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 62.03,
+            "pnl_usdt": 643.37,
+            "trades": 145,
+            "win_rate_pct": 51.7,
+            "avg_net_pct": 2.129,
+            "rollovers": 26,
+            "months_pos": 8,
+            "months_neg": 3,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -9.8
+          },
+          "2024": {
+            "return_pct": 110.3,
+            "pnl_usdt": 1748.08,
+            "trades": 102,
+            "win_rate_pct": 59.8,
+            "avg_net_pct": 4.564,
+            "rollovers": 63,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -17.21
+          },
+          "2025": {
+            "return_pct": 2.38,
+            "pnl_usdt": 97.28,
+            "trades": 93,
+            "win_rate_pct": 45.2,
+            "avg_net_pct": 0.277,
+            "rollovers": 2,
+            "months_pos": 5,
+            "months_neg": 5,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -13.4
+          },
+          "2026": {
+            "return_pct": 14.37,
+            "pnl_usdt": 501.24,
+            "trades": 43,
+            "win_rate_pct": 53.5,
+            "avg_net_pct": 2.026,
+            "rollovers": 4,
+            "months_pos": 4,
+            "months_neg": 4,
+            "months_flat": 4,
+            "months_total": 12,
+            "dd_hourly_pct": -7.62
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 15.3,
+            "pnl_usdt": 158.15,
+            "trades": 15,
+            "win_rate_pct": 66.7
+          },
+          "2023-02": {
+            "return_pct": -1.92,
+            "pnl_usdt": -28.06,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2023-03": {
+            "return_pct": 10.02,
+            "pnl_usdt": 89.27,
+            "trades": 15,
+            "win_rate_pct": 40.0
+          },
+          "2023-04": {
+            "return_pct": -0.12,
+            "pnl_usdt": 38.77,
+            "trades": 23,
+            "win_rate_pct": 52.2
+          },
+          "2023-05": {
+            "return_pct": -3.81,
+            "pnl_usdt": -62.67,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2023-06": {
+            "return_pct": 0.45,
+            "pnl_usdt": 5.33,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 5.68,
+            "pnl_usdt": 83.52,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.66,
+            "pnl_usdt": 5.79,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 8.62,
+            "pnl_usdt": 78.04,
+            "trades": 12,
+            "win_rate_pct": 83.3
+          },
+          "2023-11": {
+            "return_pct": 1.39,
+            "pnl_usdt": 34.18,
+            "trades": 27,
+            "win_rate_pct": 37.0
+          },
+          "2023-12": {
+            "return_pct": 14.05,
+            "pnl_usdt": 241.05,
+            "trades": 22,
+            "win_rate_pct": 77.3
+          },
+          "2024-01": {
+            "return_pct": -5.43,
+            "pnl_usdt": -111.05,
+            "trades": 17,
+            "win_rate_pct": 35.3
+          },
+          "2024-02": {
+            "return_pct": 11.78,
+            "pnl_usdt": 193.07,
+            "trades": 17,
+            "win_rate_pct": 82.4
+          },
+          "2024-03": {
+            "return_pct": 29.44,
+            "pnl_usdt": 431.2,
+            "trades": 18,
+            "win_rate_pct": 66.7
+          },
+          "2024-04": {
+            "return_pct": -6.48,
+            "pnl_usdt": -83.09,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2024-05": {
+            "return_pct": -0.23,
+            "pnl_usdt": -4.85,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-06": {
+            "return_pct": 0.17,
+            "pnl_usdt": 3.44,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": 0.74,
+            "pnl_usdt": 15.3,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2024-08": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.23,
+            "pnl_usdt": -4.74,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 4.42,
+            "pnl_usdt": 105.96,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2024-11": {
+            "return_pct": 42.59,
+            "pnl_usdt": 835.49,
+            "trades": 22,
+            "win_rate_pct": 59.1
+          },
+          "2024-12": {
+            "return_pct": 9.9,
+            "pnl_usdt": 367.34,
+            "trades": 12,
+            "win_rate_pct": 75.0
+          },
+          "2025-01": {
+            "return_pct": 4.57,
+            "pnl_usdt": 168.84,
+            "trades": 12,
+            "win_rate_pct": 66.7
+          },
+          "2025-02": {
+            "return_pct": -6.48,
+            "pnl_usdt": -198.39,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2025-03": {
+            "return_pct": -1.63,
+            "pnl_usdt": -83.81,
+            "trades": 14,
+            "win_rate_pct": 21.4
+          },
+          "2025-04": {
+            "return_pct": 1.47,
+            "pnl_usdt": 28.95,
+            "trades": 3,
+            "win_rate_pct": 100.0
+          },
+          "2025-05": {
+            "return_pct": -1.66,
+            "pnl_usdt": 63.24,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2025-06": {
+            "return_pct": 0.08,
+            "pnl_usdt": -96.58,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 8.86,
+            "pnl_usdt": 348.2,
+            "trades": 17,
+            "win_rate_pct": 64.7
+          },
+          "2025-08": {
+            "return_pct": -2.47,
+            "pnl_usdt": -153.43,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2025-09": {
+            "return_pct": -0.68,
+            "pnl_usdt": -16.32,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-10": {
+            "return_pct": 1.06,
+            "pnl_usdt": 36.57,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": 0.42,
+            "pnl_usdt": 14.68,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 1.5,
+            "pnl_usdt": 23.09,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-05": {
+            "return_pct": -0.71,
+            "pnl_usdt": 3.97,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.44,
+            "pnl_usdt": 15.54,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-08": {
+            "return_pct": 15.67,
+            "pnl_usdt": 545.18,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2026-09": {
+            "return_pct": -1.17,
+            "pnl_usdt": -37.49,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2026-10": {
+            "return_pct": -0.42,
+            "pnl_usdt": -17.7,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-11": {
+            "return_pct": -1.16,
+            "pnl_usdt": -46.02,
+            "trades": 12,
+            "win_rate_pct": 41.7
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "2d3e11b_prod_19": {
+        "config": "2d3e11b_prod_19",
+        "open_at_end": 0,
+        "total_return_pct": 242.16,
+        "total_pnl_usdt": 2421.63,
+        "final_equity_usdt": 3421.63,
+        "trades_count": 385,
+        "win_rate_pct": 53.8,
+        "avg_net_pct": 2.415,
+        "total_rollovers": 96,
+        "dd_monthly_pct": -5.31,
+        "dd_hourly_mtm_pct": -17.02,
+        "months_pos": 25,
+        "months_total": 48,
+        "t_day": 3.22,
+        "by_reason": {
+          "TP_LIMIT": 56,
+          "TIME_EXIT": 312,
+          "PROTECTIVE_EXIT": 17
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 46.46,
+            "pnl_usdt": 488.95,
+            "trades": 147,
+            "win_rate_pct": 52.4,
+            "avg_net_pct": 2.079,
+            "rollovers": 24,
+            "months_pos": 8,
+            "months_neg": 3,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -9.34
+          },
+          "2024": {
+            "return_pct": 86.2,
+            "pnl_usdt": 1229.39,
+            "trades": 102,
+            "win_rate_pct": 59.8,
+            "avg_net_pct": 4.543,
+            "rollovers": 63,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -17.02
+          },
+          "2025": {
+            "return_pct": 11.01,
+            "pnl_usdt": 308.92,
+            "trades": 93,
+            "win_rate_pct": 49.5,
+            "avg_net_pct": 0.8,
+            "rollovers": 5,
+            "months_pos": 6,
+            "months_neg": 4,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -12.24
+          },
+          "2026": {
+            "return_pct": 13.03,
+            "pnl_usdt": 394.37,
+            "trades": 43,
+            "win_rate_pct": 53.5,
+            "avg_net_pct": 2.005,
+            "rollovers": 4,
+            "months_pos": 4,
+            "months_neg": 4,
+            "months_flat": 4,
+            "months_total": 12,
+            "dd_hourly_pct": -6.42
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 12.79,
+            "pnl_usdt": 130.82,
+            "trades": 15,
+            "win_rate_pct": 66.7
+          },
+          "2023-02": {
+            "return_pct": -1.03,
+            "pnl_usdt": -15.24,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2023-03": {
+            "return_pct": 8.97,
+            "pnl_usdt": 76.98,
+            "trades": 15,
+            "win_rate_pct": 40.0
+          },
+          "2023-04": {
+            "return_pct": -0.52,
+            "pnl_usdt": 35.45,
+            "trades": 23,
+            "win_rate_pct": 52.2
+          },
+          "2023-05": {
+            "return_pct": -3.91,
+            "pnl_usdt": -65.3,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2023-06": {
+            "return_pct": 0.3,
+            "pnl_usdt": 3.46,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 3.88,
+            "pnl_usdt": 57.6,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.4,
+            "pnl_usdt": 4.59,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 7.08,
+            "pnl_usdt": 60.72,
+            "trades": 12,
+            "win_rate_pct": 83.3
+          },
+          "2023-11": {
+            "return_pct": 0.6,
+            "pnl_usdt": 17.67,
+            "trades": 29,
+            "win_rate_pct": 41.4
+          },
+          "2023-12": {
+            "return_pct": 10.69,
+            "pnl_usdt": 182.21,
+            "trades": 22,
+            "win_rate_pct": 77.3
+          },
+          "2024-01": {
+            "return_pct": -4.68,
+            "pnl_usdt": -92.9,
+            "trades": 17,
+            "win_rate_pct": 35.3
+          },
+          "2024-02": {
+            "return_pct": 11.94,
+            "pnl_usdt": 174.67,
+            "trades": 17,
+            "win_rate_pct": 82.4
+          },
+          "2024-03": {
+            "return_pct": 23.69,
+            "pnl_usdt": 311.22,
+            "trades": 18,
+            "win_rate_pct": 66.7
+          },
+          "2024-04": {
+            "return_pct": -5.02,
+            "pnl_usdt": -46.0,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2024-05": {
+            "return_pct": -0.3,
+            "pnl_usdt": -5.44,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-06": {
+            "return_pct": 0.2,
+            "pnl_usdt": 3.69,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": 0.46,
+            "pnl_usdt": 8.51,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2024-08": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.13,
+            "pnl_usdt": -2.35,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 3.3,
+            "pnl_usdt": 67.69,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2024-11": {
+            "return_pct": 32.96,
+            "pnl_usdt": 570.47,
+            "trades": 22,
+            "win_rate_pct": 59.1
+          },
+          "2024-12": {
+            "return_pct": 7.89,
+            "pnl_usdt": 239.82,
+            "trades": 12,
+            "win_rate_pct": 75.0
+          },
+          "2025-01": {
+            "return_pct": 4.94,
+            "pnl_usdt": 141.69,
+            "trades": 12,
+            "win_rate_pct": 66.7
+          },
+          "2025-02": {
+            "return_pct": -4.53,
+            "pnl_usdt": -91.73,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-03": {
+            "return_pct": 5.42,
+            "pnl_usdt": 111.79,
+            "trades": 16,
+            "win_rate_pct": 37.5
+          },
+          "2025-04": {
+            "return_pct": 1.06,
+            "pnl_usdt": 19.21,
+            "trades": 3,
+            "win_rate_pct": 100.0
+          },
+          "2025-05": {
+            "return_pct": -1.27,
+            "pnl_usdt": 42.85,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2025-06": {
+            "return_pct": 0.1,
+            "pnl_usdt": -65.59,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 6.57,
+            "pnl_usdt": 230.39,
+            "trades": 17,
+            "win_rate_pct": 64.7
+          },
+          "2025-08": {
+            "return_pct": -1.77,
+            "pnl_usdt": -100.94,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2025-09": {
+            "return_pct": -0.63,
+            "pnl_usdt": -13.68,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-10": {
+            "return_pct": 1.17,
+            "pnl_usdt": 34.94,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": 0.35,
+            "pnl_usdt": 10.69,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 0.87,
+            "pnl_usdt": 7.64,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-05": {
+            "return_pct": -0.38,
+            "pnl_usdt": 7.42,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.33,
+            "pnl_usdt": 9.93,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-08": {
+            "return_pct": 14.52,
+            "pnl_usdt": 438.4,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2026-09": {
+            "return_pct": -0.71,
+            "pnl_usdt": -18.4,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2026-10": {
+            "return_pct": -0.36,
+            "pnl_usdt": -13.84,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-11": {
+            "return_pct": -1.4,
+            "pnl_usdt": -47.47,
+            "trades": 12,
+            "win_rate_pct": 41.7
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "7e_prod": {
+        "config": "7e_prod",
+        "open_at_end": 0,
+        "total_return_pct": 241.62,
+        "total_pnl_usdt": 2416.19,
+        "final_equity_usdt": 3416.19,
+        "trades_count": 400,
+        "win_rate_pct": 53.5,
+        "avg_net_pct": 2.336,
+        "total_rollovers": 102,
+        "dd_monthly_pct": -7.05,
+        "dd_hourly_mtm_pct": -17.07,
+        "months_pos": 25,
+        "months_total": 48,
+        "t_day": 3.06,
+        "by_reason": {
+          "TP_LIMIT": 58,
+          "TIME_EXIT": 321,
+          "PROTECTIVE_EXIT": 21
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 49.66,
+            "pnl_usdt": 510.11,
+            "trades": 146,
+            "win_rate_pct": 52.7,
+            "avg_net_pct": 2.137,
+            "rollovers": 29,
+            "months_pos": 8,
+            "months_neg": 3,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -9.1
+          },
+          "2024": {
+            "return_pct": 97.61,
+            "pnl_usdt": 1446.43,
+            "trades": 106,
+            "win_rate_pct": 59.4,
+            "avg_net_pct": 4.869,
+            "rollovers": 65,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -17.07
+          },
+          "2025": {
+            "return_pct": 2.71,
+            "pnl_usdt": 80.95,
+            "trades": 101,
+            "win_rate_pct": 45.5,
+            "avg_net_pct": 0.202,
+            "rollovers": 6,
+            "months_pos": 6,
+            "months_neg": 5,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -13.41
+          },
+          "2026": {
+            "return_pct": 12.47,
+            "pnl_usdt": 378.69,
+            "trades": 47,
+            "win_rate_pct": 59.6,
+            "avg_net_pct": 1.829,
+            "rollovers": 2,
+            "months_pos": 4,
+            "months_neg": 4,
+            "months_flat": 4,
+            "months_total": 12,
+            "dd_hourly_pct": -8.68
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 12.4,
+            "pnl_usdt": 119.45,
+            "trades": 14,
+            "win_rate_pct": 71.4
+          },
+          "2023-02": {
+            "return_pct": -0.61,
+            "pnl_usdt": -3.1,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-03": {
+            "return_pct": 9.74,
+            "pnl_usdt": 85.21,
+            "trades": 15,
+            "win_rate_pct": 46.7
+          },
+          "2023-04": {
+            "return_pct": -0.12,
+            "pnl_usdt": 50.21,
+            "trades": 24,
+            "win_rate_pct": 54.2
+          },
+          "2023-05": {
+            "return_pct": -4.15,
+            "pnl_usdt": -78.21,
+            "trades": 9,
+            "win_rate_pct": 0.0
+          },
+          "2023-06": {
+            "return_pct": 0.3,
+            "pnl_usdt": 3.48,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 3.93,
+            "pnl_usdt": 58.88,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.45,
+            "pnl_usdt": 5.14,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 7.29,
+            "pnl_usdt": 66.94,
+            "trades": 13,
+            "win_rate_pct": 84.6
+          },
+          "2023-11": {
+            "return_pct": 1.18,
+            "pnl_usdt": 22.35,
+            "trades": 26,
+            "win_rate_pct": 38.5
+          },
+          "2023-12": {
+            "return_pct": 11.09,
+            "pnl_usdt": 179.75,
+            "trades": 22,
+            "win_rate_pct": 72.7
+          },
+          "2024-01": {
+            "return_pct": -4.24,
+            "pnl_usdt": -77.06,
+            "trades": 18,
+            "win_rate_pct": 44.4
+          },
+          "2024-02": {
+            "return_pct": 16.64,
+            "pnl_usdt": 228.44,
+            "trades": 18,
+            "win_rate_pct": 83.3
+          },
+          "2024-03": {
+            "return_pct": 24.95,
+            "pnl_usdt": 368.52,
+            "trades": 18,
+            "win_rate_pct": 66.7
+          },
+          "2024-04": {
+            "return_pct": -6.77,
+            "pnl_usdt": -83.01,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2024-05": {
+            "return_pct": -0.3,
+            "pnl_usdt": -5.75,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-06": {
+            "return_pct": 0.21,
+            "pnl_usdt": 4.06,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": 0.48,
+            "pnl_usdt": 9.27,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2024-08": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.48,
+            "pnl_usdt": -0.35,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 3.78,
+            "pnl_usdt": 64.27,
+            "trades": 4,
+            "win_rate_pct": 50.0
+          },
+          "2024-11": {
+            "return_pct": 35.14,
+            "pnl_usdt": 705.91,
+            "trades": 22,
+            "win_rate_pct": 59.1
+          },
+          "2024-12": {
+            "return_pct": 8.41,
+            "pnl_usdt": 232.12,
+            "trades": 13,
+            "win_rate_pct": 69.2
+          },
+          "2025-01": {
+            "return_pct": 3.98,
+            "pnl_usdt": 116.75,
+            "trades": 13,
+            "win_rate_pct": 61.5
+          },
+          "2025-02": {
+            "return_pct": -5.3,
+            "pnl_usdt": -91.39,
+            "trades": 7,
+            "win_rate_pct": 28.6
+          },
+          "2025-03": {
+            "return_pct": 4.01,
+            "pnl_usdt": 47.09,
+            "trades": 19,
+            "win_rate_pct": 31.6
+          },
+          "2025-04": {
+            "return_pct": 1.14,
+            "pnl_usdt": 22.45,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-05": {
+            "return_pct": -1.07,
+            "pnl_usdt": 53.06,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2025-06": {
+            "return_pct": 0.1,
+            "pnl_usdt": -70.43,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 2.88,
+            "pnl_usdt": 139.73,
+            "trades": 19,
+            "win_rate_pct": 57.9
+          },
+          "2025-08": {
+            "return_pct": -3.31,
+            "pnl_usdt": -155.9,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2025-09": {
+            "return_pct": -0.37,
+            "pnl_usdt": -11.03,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2025-10": {
+            "return_pct": 1.46,
+            "pnl_usdt": 43.97,
+            "trades": 9,
+            "win_rate_pct": 44.4
+          },
+          "2025-11": {
+            "return_pct": -0.44,
+            "pnl_usdt": -13.34,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": 0.36,
+            "pnl_usdt": 10.8,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 0.89,
+            "pnl_usdt": 7.91,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-05": {
+            "return_pct": -0.37,
+            "pnl_usdt": 7.76,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.33,
+            "pnl_usdt": 10.02,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-08": {
+            "return_pct": 15.98,
+            "pnl_usdt": 476.69,
+            "trades": 17,
+            "win_rate_pct": 82.4
+          },
+          "2026-09": {
+            "return_pct": -0.49,
+            "pnl_usdt": -13.02,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-10": {
+            "return_pct": -3.0,
+            "pnl_usdt": -96.33,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2026-11": {
+            "return_pct": -0.73,
+            "pnl_usdt": -25.14,
+            "trades": 11,
+            "win_rate_pct": 54.5
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      },
+      "2d3e11b_prod": {
+        "config": "2d3e11b_prod",
+        "open_at_end": 0,
+        "total_return_pct": 245.87,
+        "total_pnl_usdt": 2458.7,
+        "final_equity_usdt": 3458.7,
+        "trades_count": 383,
+        "win_rate_pct": 53.5,
+        "avg_net_pct": 2.447,
+        "total_rollovers": 98,
+        "dd_monthly_pct": -5.3,
+        "dd_hourly_mtm_pct": -17.01,
+        "months_pos": 25,
+        "months_total": 48,
+        "t_day": 3.25,
+        "by_reason": {
+          "TP_LIMIT": 56,
+          "TIME_EXIT": 310,
+          "PROTECTIVE_EXIT": 17
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 47.09,
+            "pnl_usdt": 495.18,
+            "trades": 145,
+            "win_rate_pct": 51.7,
+            "avg_net_pct": 2.129,
+            "rollovers": 26,
+            "months_pos": 8,
+            "months_neg": 3,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -9.33
+          },
+          "2024": {
+            "return_pct": 86.74,
+            "pnl_usdt": 1242.84,
+            "trades": 102,
+            "win_rate_pct": 59.8,
+            "avg_net_pct": 4.564,
+            "rollovers": 63,
+            "months_pos": 7,
+            "months_neg": 4,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -17.01
+          },
+          "2025": {
+            "return_pct": 11.26,
+            "pnl_usdt": 318.12,
+            "trades": 93,
+            "win_rate_pct": 49.5,
+            "avg_net_pct": 0.817,
+            "rollovers": 5,
+            "months_pos": 6,
+            "months_neg": 4,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -12.24
+          },
+          "2026": {
+            "return_pct": 13.17,
+            "pnl_usdt": 402.57,
+            "trades": 43,
+            "win_rate_pct": 53.5,
+            "avg_net_pct": 2.026,
+            "rollovers": 4,
+            "months_pos": 4,
+            "months_neg": 4,
+            "months_flat": 4,
+            "months_total": 12,
+            "dd_hourly_pct": -6.39
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 12.85,
+            "pnl_usdt": 131.3,
+            "trades": 15,
+            "win_rate_pct": 66.7
+          },
+          "2023-02": {
+            "return_pct": -1.02,
+            "pnl_usdt": -15.1,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2023-03": {
+            "return_pct": 9.03,
+            "pnl_usdt": 77.57,
+            "trades": 15,
+            "win_rate_pct": 40.0
+          },
+          "2023-04": {
+            "return_pct": -0.46,
+            "pnl_usdt": 36.21,
+            "trades": 23,
+            "win_rate_pct": 52.2
+          },
+          "2023-05": {
+            "return_pct": -3.91,
+            "pnl_usdt": -65.18,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2023-06": {
+            "return_pct": 0.3,
+            "pnl_usdt": 3.52,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2023-07": {
+            "return_pct": 3.9,
+            "pnl_usdt": 57.91,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-08": {
+            "return_pct": 1.41,
+            "pnl_usdt": 4.82,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": 7.13,
+            "pnl_usdt": 61.33,
+            "trades": 12,
+            "win_rate_pct": 83.3
+          },
+          "2023-11": {
+            "return_pct": 0.69,
+            "pnl_usdt": 18.92,
+            "trades": 27,
+            "win_rate_pct": 37.0
+          },
+          "2023-12": {
+            "return_pct": 10.77,
+            "pnl_usdt": 183.87,
+            "trades": 22,
+            "win_rate_pct": 77.3
+          },
+          "2024-01": {
+            "return_pct": -4.66,
+            "pnl_usdt": -92.75,
+            "trades": 17,
+            "win_rate_pct": 35.3
+          },
+          "2024-02": {
+            "return_pct": 12.04,
+            "pnl_usdt": 176.54,
+            "trades": 17,
+            "win_rate_pct": 82.4
+          },
+          "2024-03": {
+            "return_pct": 23.77,
+            "pnl_usdt": 314.05,
+            "trades": 18,
+            "win_rate_pct": 66.7
+          },
+          "2024-04": {
+            "return_pct": -5.02,
+            "pnl_usdt": -45.99,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2024-05": {
+            "return_pct": -0.29,
+            "pnl_usdt": -5.37,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2024-06": {
+            "return_pct": 0.2,
+            "pnl_usdt": 3.77,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": 0.47,
+            "pnl_usdt": 8.62,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2024-08": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.13,
+            "pnl_usdt": -2.34,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 3.31,
+            "pnl_usdt": 68.27,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2024-11": {
+            "return_pct": 33.05,
+            "pnl_usdt": 575.74,
+            "trades": 22,
+            "win_rate_pct": 59.1
+          },
+          "2024-12": {
+            "return_pct": 7.92,
+            "pnl_usdt": 242.28,
+            "trades": 12,
+            "win_rate_pct": 75.0
+          },
+          "2025-01": {
+            "return_pct": 4.97,
+            "pnl_usdt": 143.58,
+            "trades": 12,
+            "win_rate_pct": 66.7
+          },
+          "2025-02": {
+            "return_pct": -4.51,
+            "pnl_usdt": -92.06,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-03": {
+            "return_pct": 5.45,
+            "pnl_usdt": 113.86,
+            "trades": 16,
+            "win_rate_pct": 37.5
+          },
+          "2025-04": {
+            "return_pct": 1.07,
+            "pnl_usdt": 19.53,
+            "trades": 3,
+            "win_rate_pct": 100.0
+          },
+          "2025-05": {
+            "return_pct": -1.24,
+            "pnl_usdt": 44.09,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2025-06": {
+            "return_pct": 0.1,
+            "pnl_usdt": -65.96,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-07": {
+            "return_pct": 6.62,
+            "pnl_usdt": 233.79,
+            "trades": 17,
+            "win_rate_pct": 64.7
+          },
+          "2025-08": {
+            "return_pct": -1.75,
+            "pnl_usdt": -101.22,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2025-09": {
+            "return_pct": -0.61,
+            "pnl_usdt": -13.27,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-10": {
+            "return_pct": 1.18,
+            "pnl_usdt": 35.78,
+            "trades": 7,
+            "win_rate_pct": 42.9
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": 0.36,
+            "pnl_usdt": 10.86,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": 0.89,
+            "pnl_usdt": 7.96,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-05": {
+            "return_pct": -0.37,
+            "pnl_usdt": 7.81,
+            "trades": 5,
+            "win_rate_pct": 40.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.33,
+            "pnl_usdt": 10.09,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-08": {
+            "return_pct": 14.6,
+            "pnl_usdt": 444.83,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2026-09": {
+            "return_pct": -0.7,
+            "pnl_usdt": -18.35,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2026-10": {
+            "return_pct": -0.35,
+            "pnl_usdt": -13.91,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2026-11": {
+            "return_pct": -1.37,
+            "pnl_usdt": -46.71,
+            "trades": 12,
+            "win_rate_pct": 41.7
+          },
+          "2026-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "reserve6": {
+    "tag": "reserve6",
+    "source": "1m_npy",
+    "coins": [
+      "ADA",
+      "LINK",
+      "AVAX",
+      "LTC",
+      "TRX",
+      "DOT"
+    ],
+    "data_start": "2020-09-22 06:00:00",
+    "data_end": "2026-12-13 16:00:00",
+    "eval_start": "2023-01-01",
+    "pbo": {
+      "pbo": 0.7,
+      "n_splits": 70,
+      "median_logit": -0.693
+    },
+    "bag_ic_mean_72h": 0.0308,
+    "bag_ic_mean_24h": 0.063,
+    "oof_ic_mean_72h": 0.0257,
+    "oof_ic_mean_24h": 0.0493,
+    "variants": {
+      "7e_legacy": {
+        "config": "7e_legacy",
+        "open_at_end": 0,
+        "total_return_pct": 139.85,
+        "total_pnl_usdt": 1398.55,
+        "final_equity_usdt": 2398.55,
+        "trades_count": 367,
+        "win_rate_pct": 50.4,
+        "avg_net_pct": 1.672,
+        "total_rollovers": 74,
+        "dd_monthly_pct": -18.65,
+        "dd_hourly_mtm_pct": -26.61,
+        "months_pos": 22,
+        "months_total": 48,
+        "t_day": 1.95,
+        "by_reason": {
+          "TIME_EXIT": 273,
+          "TP_LIMIT": 43,
+          "PROTECTIVE_EXIT": 51
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 24.6,
+            "pnl_usdt": 322.43,
+            "trades": 93,
+            "win_rate_pct": 52.7,
+            "avg_net_pct": 1.929,
+            "rollovers": 38,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -18.69
+          },
+          "2024": {
+            "return_pct": 55.72,
+            "pnl_usdt": 638.88,
+            "trades": 116,
+            "win_rate_pct": 54.3,
+            "avg_net_pct": 2.333,
+            "rollovers": 31,
+            "months_pos": 6,
+            "months_neg": 6,
+            "months_flat": 0,
+            "months_total": 12,
+            "dd_hourly_pct": -21.43
+          },
+          "2025": {
+            "return_pct": 15.84,
+            "pnl_usdt": 286.2,
+            "trades": 107,
+            "win_rate_pct": 47.7,
+            "avg_net_pct": 1.088,
+            "rollovers": 5,
+            "months_pos": 6,
+            "months_neg": 5,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -26.61
+          },
+          "2026": {
+            "return_pct": 6.72,
+            "pnl_usdt": 151.03,
+            "trades": 51,
+            "win_rate_pct": 43.1,
+            "avg_net_pct": 0.926,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -12.58
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.7,
+            "pnl_usdt": 26.97,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 8.05,
+            "pnl_usdt": 17.73,
+            "trades": 14,
+            "win_rate_pct": 42.9
+          },
+          "2023-04": {
+            "return_pct": -2.69,
+            "pnl_usdt": 63.82,
+            "trades": 24,
+            "win_rate_pct": 66.7
+          },
+          "2023-05": {
+            "return_pct": -1.38,
+            "pnl_usdt": -43.59,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2023-06": {
+            "return_pct": 0.99,
+            "pnl_usdt": 10.55,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.14,
+            "pnl_usdt": -33.75,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.17,
+            "pnl_usdt": -12.2,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2023-11": {
+            "return_pct": 3.13,
+            "pnl_usdt": 31.78,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 17.35,
+            "pnl_usdt": 261.11,
+            "trades": 24,
+            "win_rate_pct": 62.5
+          },
+          "2024-01": {
+            "return_pct": -4.98,
+            "pnl_usdt": -138.49,
+            "trades": 9,
+            "win_rate_pct": 11.1
+          },
+          "2024-02": {
+            "return_pct": 12.84,
+            "pnl_usdt": 145.67,
+            "trades": 11,
+            "win_rate_pct": 90.9
+          },
+          "2024-03": {
+            "return_pct": 13.88,
+            "pnl_usdt": 191.8,
+            "trades": 28,
+            "win_rate_pct": 67.9
+          },
+          "2024-04": {
+            "return_pct": -4.04,
+            "pnl_usdt": -61.51,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.58,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": 0.32,
+            "pnl_usdt": 13.18,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2024-07": {
+            "return_pct": -7.78,
+            "pnl_usdt": -114.66,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -3.46,
+            "pnl_usdt": -46.96,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.55,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": -0.03,
+            "pnl_usdt": -7.56,
+            "trades": 2,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 34.86,
+            "pnl_usdt": 360.57,
+            "trades": 15,
+            "win_rate_pct": 73.3
+          },
+          "2024-12": {
+            "return_pct": 10.34,
+            "pnl_usdt": 296.83,
+            "trades": 30,
+            "win_rate_pct": 66.7
+          },
+          "2025-01": {
+            "return_pct": 21.6,
+            "pnl_usdt": 389.09,
+            "trades": 20,
+            "win_rate_pct": 75.0
+          },
+          "2025-02": {
+            "return_pct": -16.47,
+            "pnl_usdt": -379.75,
+            "trades": 5,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": -1.58,
+            "pnl_usdt": -31.14,
+            "trades": 23,
+            "win_rate_pct": 21.7
+          },
+          "2025-04": {
+            "return_pct": 2.21,
+            "pnl_usdt": 57.25,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -3.19,
+            "pnl_usdt": -77.55,
+            "trades": 9,
+            "win_rate_pct": 11.1
+          },
+          "2025-06": {
+            "return_pct": 6.57,
+            "pnl_usdt": 126.12,
+            "trades": 7,
+            "win_rate_pct": 100.0
+          },
+          "2025-07": {
+            "return_pct": 12.32,
+            "pnl_usdt": 283.59,
+            "trades": 7,
+            "win_rate_pct": 100.0
+          },
+          "2025-08": {
+            "return_pct": -2.69,
+            "pnl_usdt": -93.6,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 2.38,
+            "pnl_usdt": 53.21,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-10": {
+            "return_pct": 0.3,
+            "pnl_usdt": -27.93,
+            "trades": 17,
+            "win_rate_pct": 29.4
+          },
+          "2025-11": {
+            "return_pct": -2.08,
+            "pnl_usdt": -13.08,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.6,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.48,
+            "pnl_usdt": -68.86,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.63,
+            "pnl_usdt": 3.46,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-05": {
+            "return_pct": -2.66,
+            "pnl_usdt": -74.82,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2026-06": {
+            "return_pct": 0.08,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.57,
+            "pnl_usdt": 1.45,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 11.0,
+            "pnl_usdt": 245.55,
+            "trades": 10,
+            "win_rate_pct": 70.0
+          },
+          "2026-09": {
+            "return_pct": 8.2,
+            "pnl_usdt": 178.19,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -5.65,
+            "pnl_usdt": -129.14,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2026-11": {
+            "return_pct": -1.73,
+            "pnl_usdt": -41.62,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-12": {
+            "return_pct": 1.56,
+            "pnl_usdt": 36.82,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      },
+      "2d3e11b_legacy": {
+        "config": "2d3e11b_legacy",
+        "open_at_end": 0,
+        "total_return_pct": 132.12,
+        "total_pnl_usdt": 1321.25,
+        "final_equity_usdt": 2321.25,
+        "trades_count": 359,
+        "win_rate_pct": 49.9,
+        "avg_net_pct": 1.651,
+        "total_rollovers": 50,
+        "dd_monthly_pct": -15.73,
+        "dd_hourly_mtm_pct": -21.69,
+        "months_pos": 22,
+        "months_total": 48,
+        "t_day": 1.93,
+        "by_reason": {
+          "TIME_EXIT": 280,
+          "TP_LIMIT": 42,
+          "PROTECTIVE_EXIT": 37
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 21.89,
+            "pnl_usdt": 291.32,
+            "trades": 104,
+            "win_rate_pct": 50.0,
+            "avg_net_pct": 1.578,
+            "rollovers": 18,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -16.7
+          },
+          "2024": {
+            "return_pct": 52.14,
+            "pnl_usdt": 572.5,
+            "trades": 110,
+            "win_rate_pct": 55.5,
+            "avg_net_pct": 2.338,
+            "rollovers": 31,
+            "months_pos": 6,
+            "months_neg": 4,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -21.69
+          },
+          "2025": {
+            "return_pct": 18.93,
+            "pnl_usdt": 341.5,
+            "trades": 94,
+            "win_rate_pct": 46.8,
+            "avg_net_pct": 1.405,
+            "rollovers": 1,
+            "months_pos": 6,
+            "months_neg": 5,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -20.77
+          },
+          "2026": {
+            "return_pct": 5.26,
+            "pnl_usdt": 115.92,
+            "trades": 51,
+            "win_rate_pct": 43.1,
+            "avg_net_pct": 0.776,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -12.7
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.7,
+            "pnl_usdt": 26.97,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 5.53,
+            "pnl_usdt": 14.64,
+            "trades": 18,
+            "win_rate_pct": 44.4
+          },
+          "2023-04": {
+            "return_pct": -2.43,
+            "pnl_usdt": 15.86,
+            "trades": 32,
+            "win_rate_pct": 50.0
+          },
+          "2023-05": {
+            "return_pct": -1.93,
+            "pnl_usdt": -20.45,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2023-06": {
+            "return_pct": 0.99,
+            "pnl_usdt": 10.28,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.14,
+            "pnl_usdt": -32.87,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.17,
+            "pnl_usdt": -11.88,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2023-11": {
+            "return_pct": 3.09,
+            "pnl_usdt": 30.94,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 17.94,
+            "pnl_usdt": 257.82,
+            "trades": 21,
+            "win_rate_pct": 66.7
+          },
+          "2024-01": {
+            "return_pct": -7.72,
+            "pnl_usdt": -166.54,
+            "trades": 10,
+            "win_rate_pct": 10.0
+          },
+          "2024-02": {
+            "return_pct": 11.22,
+            "pnl_usdt": 116.1,
+            "trades": 10,
+            "win_rate_pct": 90.0
+          },
+          "2024-03": {
+            "return_pct": 15.12,
+            "pnl_usdt": 199.19,
+            "trades": 29,
+            "win_rate_pct": 69.0
+          },
+          "2024-04": {
+            "return_pct": -4.04,
+            "pnl_usdt": -58.22,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.49,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": 0.74,
+            "pnl_usdt": 17.03,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -7.8,
+            "pnl_usdt": -109.07,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -1.24,
+            "pnl_usdt": -15.97,
+            "trades": 2,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 36.18,
+            "pnl_usdt": 369.6,
+            "trades": 16,
+            "win_rate_pct": 75.0
+          },
+          "2024-12": {
+            "return_pct": 6.9,
+            "pnl_usdt": 220.4,
+            "trades": 29,
+            "win_rate_pct": 58.6
+          },
+          "2025-01": {
+            "return_pct": 22.11,
+            "pnl_usdt": 394.94,
+            "trades": 19,
+            "win_rate_pct": 78.9
+          },
+          "2025-02": {
+            "return_pct": -13.0,
+            "pnl_usdt": -288.85,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": -1.36,
+            "pnl_usdt": -26.83,
+            "trades": 21,
+            "win_rate_pct": 23.8
+          },
+          "2025-04": {
+            "return_pct": 2.95,
+            "pnl_usdt": 57.36,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -4.61,
+            "pnl_usdt": -44.59,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2025-06": {
+            "return_pct": 5.89,
+            "pnl_usdt": 64.85,
+            "trades": 9,
+            "win_rate_pct": 44.4
+          },
+          "2025-07": {
+            "return_pct": 10.7,
+            "pnl_usdt": 247.02,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-08": {
+            "return_pct": -2.69,
+            "pnl_usdt": -91.14,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 2.38,
+            "pnl_usdt": 51.81,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-10": {
+            "return_pct": 0.33,
+            "pnl_usdt": 2.07,
+            "trades": 15,
+            "win_rate_pct": 33.3
+          },
+          "2025-11": {
+            "return_pct": -1.36,
+            "pnl_usdt": -25.14,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.6,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.48,
+            "pnl_usdt": -67.56,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.63,
+            "pnl_usdt": 3.4,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2026-05": {
+            "return_pct": -2.66,
+            "pnl_usdt": -73.42,
+            "trades": 8,
+            "win_rate_pct": 12.5
+          },
+          "2026-06": {
+            "return_pct": 0.08,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.57,
+            "pnl_usdt": 1.42,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 9.35,
+            "pnl_usdt": 206.51,
+            "trades": 10,
+            "win_rate_pct": 70.0
+          },
+          "2026-09": {
+            "return_pct": 8.99,
+            "pnl_usdt": 190.28,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -5.86,
+            "pnl_usdt": -130.87,
+            "trades": 9,
+            "win_rate_pct": 33.3
+          },
+          "2026-11": {
+            "return_pct": -2.12,
+            "pnl_usdt": -49.46,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-12": {
+            "return_pct": 1.56,
+            "pnl_usdt": 35.63,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      },
+      "2d3e11b_oof_refit": {
+        "config": "2d3e11b_oof_refit",
+        "open_at_end": 0,
+        "total_return_pct": 117.93,
+        "total_pnl_usdt": 1179.25,
+        "final_equity_usdt": 2179.25,
+        "trades_count": 301,
+        "win_rate_pct": 54.5,
+        "avg_net_pct": 1.752,
+        "total_rollovers": 48,
+        "dd_monthly_pct": -9.81,
+        "dd_hourly_mtm_pct": -22.65,
+        "months_pos": 20,
+        "months_total": 48,
+        "t_day": 2.06,
+        "by_reason": {
+          "TIME_EXIT": 254,
+          "TP_LIMIT": 34,
+          "PROTECTIVE_EXIT": 13
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 28.12,
+            "pnl_usdt": 314.38,
+            "trades": 86,
+            "win_rate_pct": 60.5,
+            "avg_net_pct": 2.633,
+            "rollovers": 14,
+            "months_pos": 6,
+            "months_neg": 4,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -10.24
+          },
+          "2024": {
+            "return_pct": 44.06,
+            "pnl_usdt": 534.59,
+            "trades": 99,
+            "win_rate_pct": 53.5,
+            "avg_net_pct": 2.296,
+            "rollovers": 31,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -22.65
+          },
+          "2025": {
+            "return_pct": 14.37,
+            "pnl_usdt": 261.95,
+            "trades": 75,
+            "win_rate_pct": 54.7,
+            "avg_net_pct": 0.829,
+            "rollovers": 3,
+            "months_pos": 6,
+            "months_neg": 2,
+            "months_flat": 4,
+            "months_total": 12,
+            "dd_hourly_pct": -11.4
+          },
+          "2026": {
+            "return_pct": 3.24,
+            "pnl_usdt": 68.33,
+            "trades": 41,
+            "win_rate_pct": 43.9,
+            "avg_net_pct": 0.278,
+            "rollovers": 0,
+            "months_pos": 3,
+            "months_neg": 3,
+            "months_flat": 6,
+            "months_total": 12,
+            "dd_hourly_pct": -11.12
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": -0.81,
+            "pnl_usdt": -8.06,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 6.15,
+            "pnl_usdt": 41.9,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-04": {
+            "return_pct": 2.79,
+            "pnl_usdt": 65.31,
+            "trades": 19,
+            "win_rate_pct": 68.4
+          },
+          "2023-05": {
+            "return_pct": -6.9,
+            "pnl_usdt": -91.45,
+            "trades": 18,
+            "win_rate_pct": 27.8
+          },
+          "2023-06": {
+            "return_pct": 1.68,
+            "pnl_usdt": 16.95,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          },
+          "2023-07": {
+            "return_pct": 0.07,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -0.83,
+            "pnl_usdt": -7.74,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -0.07,
+            "pnl_usdt": 5.33,
+            "trades": 5,
+            "win_rate_pct": 60.0
+          },
+          "2023-11": {
+            "return_pct": 5.1,
+            "pnl_usdt": 45.79,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-12": {
+            "return_pct": 19.96,
+            "pnl_usdt": 246.34,
+            "trades": 18,
+            "win_rate_pct": 83.3
+          },
+          "2024-01": {
+            "return_pct": -3.87,
+            "pnl_usdt": -82.72,
+            "trades": 15,
+            "win_rate_pct": 33.3
+          },
+          "2024-02": {
+            "return_pct": 8.68,
+            "pnl_usdt": 110.99,
+            "trades": 15,
+            "win_rate_pct": 73.3
+          },
+          "2024-03": {
+            "return_pct": 10.13,
+            "pnl_usdt": 126.54,
+            "trades": 17,
+            "win_rate_pct": 64.7
+          },
+          "2024-04": {
+            "return_pct": -4.11,
+            "pnl_usdt": -55.58,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": 0.6,
+            "pnl_usdt": 8.45,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -0.62,
+            "pnl_usdt": -8.76,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -2.24,
+            "pnl_usdt": -31.65,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 7.87,
+            "pnl_usdt": 108.69,
+            "trades": 10,
+            "win_rate_pct": 60.0
+          },
+          "2024-12": {
+            "return_pct": 23.84,
+            "pnl_usdt": 358.61,
+            "trades": 30,
+            "win_rate_pct": 60.0
+          },
+          "2025-01": {
+            "return_pct": 8.79,
+            "pnl_usdt": 172.06,
+            "trades": 17,
+            "win_rate_pct": 64.7
+          },
+          "2025-02": {
+            "return_pct": -7.21,
+            "pnl_usdt": -157.8,
+            "trades": 3,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": 2.03,
+            "pnl_usdt": 37.73,
+            "trades": 13,
+            "win_rate_pct": 30.8
+          },
+          "2025-04": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-05": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-06": {
+            "return_pct": 4.27,
+            "pnl_usdt": 81.19,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-07": {
+            "return_pct": 1.49,
+            "pnl_usdt": 29.56,
+            "trades": 5,
+            "win_rate_pct": 80.0
+          },
+          "2025-08": {
+            "return_pct": -2.32,
+            "pnl_usdt": -46.74,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2025-09": {
+            "return_pct": 6.9,
+            "pnl_usdt": 135.59,
+            "trades": 9,
+            "win_rate_pct": 100.0
+          },
+          "2025-10": {
+            "return_pct": 0.49,
+            "pnl_usdt": 10.36,
+            "trades": 20,
+            "win_rate_pct": 40.0
+          },
+          "2025-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -9.77,
+            "pnl_usdt": -206.31,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.04,
+            "pnl_usdt": -0.85,
+            "trades": 3,
+            "win_rate_pct": 33.3
+          },
+          "2026-05": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-06": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-08": {
+            "return_pct": 11.0,
+            "pnl_usdt": 209.44,
+            "trades": 9,
+            "win_rate_pct": 77.8
+          },
+          "2026-09": {
+            "return_pct": 6.42,
+            "pnl_usdt": 135.57,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          },
+          "2026-10": {
+            "return_pct": -5.37,
+            "pnl_usdt": -120.86,
+            "trades": 11,
+            "win_rate_pct": 9.1
+          },
+          "2026-11": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-12": {
+            "return_pct": 2.41,
+            "pnl_usdt": 51.34,
+            "trades": 8,
+            "win_rate_pct": 62.5
+          }
+        }
+      },
+      "2d3e11b_bag5_mf": {
+        "config": "2d3e11b_bag5_mf",
+        "open_at_end": 0,
+        "total_return_pct": 143.11,
+        "total_pnl_usdt": 1431.13,
+        "final_equity_usdt": 2431.13,
+        "trades_count": 334,
+        "win_rate_pct": 51.8,
+        "avg_net_pct": 1.821,
+        "total_rollovers": 59,
+        "dd_monthly_pct": -12.56,
+        "dd_hourly_mtm_pct": -24.51,
+        "months_pos": 21,
+        "months_total": 48,
+        "t_day": 2.13,
+        "by_reason": {
+          "TIME_EXIT": 260,
+          "TP_LIMIT": 41,
+          "PROTECTIVE_EXIT": 33
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 24.86,
+            "pnl_usdt": 322.76,
+            "trades": 96,
+            "win_rate_pct": 54.2,
+            "avg_net_pct": 1.869,
+            "rollovers": 25,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -16.06
+          },
+          "2024": {
+            "return_pct": 59.8,
+            "pnl_usdt": 684.21,
+            "trades": 108,
+            "win_rate_pct": 59.3,
+            "avg_net_pct": 2.656,
+            "rollovers": 31,
+            "months_pos": 5,
+            "months_neg": 5,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -18.62
+          },
+          "2025": {
+            "return_pct": 7.16,
+            "pnl_usdt": 131.25,
+            "trades": 78,
+            "win_rate_pct": 43.6,
+            "avg_net_pct": 0.715,
+            "rollovers": 3,
+            "months_pos": 6,
+            "months_neg": 5,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -19.89
+          },
+          "2026": {
+            "return_pct": 13.7,
+            "pnl_usdt": 292.91,
+            "trades": 52,
+            "win_rate_pct": 44.2,
+            "avg_net_pct": 1.653,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -11.2
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.72,
+            "pnl_usdt": 27.22,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 10.96,
+            "pnl_usdt": 61.11,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2023-04": {
+            "return_pct": -4.75,
+            "pnl_usdt": -2.62,
+            "trades": 32,
+            "win_rate_pct": 50.0
+          },
+          "2023-05": {
+            "return_pct": -0.64,
+            "pnl_usdt": -6.92,
+            "trades": 7,
+            "win_rate_pct": 57.1
+          },
+          "2023-06": {
+            "return_pct": 1.53,
+            "pnl_usdt": 16.5,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.12,
+            "pnl_usdt": -34.21,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.7,
+            "pnl_usdt": -18.05,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2023-11": {
+            "return_pct": 2.61,
+            "pnl_usdt": 27.2,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 16.67,
+            "pnl_usdt": 252.53,
+            "trades": 21,
+            "win_rate_pct": 66.7
+          },
+          "2024-01": {
+            "return_pct": -7.0,
+            "pnl_usdt": -161.54,
+            "trades": 10,
+            "win_rate_pct": 10.0
+          },
+          "2024-02": {
+            "return_pct": 10.76,
+            "pnl_usdt": 114.49,
+            "trades": 9,
+            "win_rate_pct": 88.9
+          },
+          "2024-03": {
+            "return_pct": 19.82,
+            "pnl_usdt": 265.36,
+            "trades": 30,
+            "win_rate_pct": 76.7
+          },
+          "2024-04": {
+            "return_pct": -6.12,
+            "pnl_usdt": -94.27,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.46,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": -0.41,
+            "pnl_usdt": 0.73,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -6.85,
+            "pnl_usdt": -99.17,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -0.07,
+            "pnl_usdt": -0.89,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 30.09,
+            "pnl_usdt": 302.27,
+            "trades": 14,
+            "win_rate_pct": 78.6
+          },
+          "2024-12": {
+            "return_pct": 13.83,
+            "pnl_usdt": 357.22,
+            "trades": 31,
+            "win_rate_pct": 64.5
+          },
+          "2025-01": {
+            "return_pct": -4.19,
+            "pnl_usdt": -95.17,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-02": {
+            "return_pct": -0.83,
+            "pnl_usdt": 17.21,
+            "trades": 8,
+            "win_rate_pct": 50.0
+          },
+          "2025-03": {
+            "return_pct": 1.3,
+            "pnl_usdt": -8.55,
+            "trades": 22,
+            "win_rate_pct": 31.8
+          },
+          "2025-04": {
+            "return_pct": 3.63,
+            "pnl_usdt": 69.62,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -3.96,
+            "pnl_usdt": -36.65,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2025-06": {
+            "return_pct": 4.33,
+            "pnl_usdt": 40.64,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2025-07": {
+            "return_pct": 9.89,
+            "pnl_usdt": 242.49,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-08": {
+            "return_pct": -3.89,
+            "pnl_usdt": -130.59,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 1.4,
+            "pnl_usdt": 29.4,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2025-10": {
+            "return_pct": 0.81,
+            "pnl_usdt": 20.67,
+            "trades": 12,
+            "win_rate_pct": 50.0
+          },
+          "2025-11": {
+            "return_pct": -0.67,
+            "pnl_usdt": -17.83,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.48,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.78,
+            "pnl_usdt": -69.3,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.78,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-05": {
+            "return_pct": -0.34,
+            "pnl_usdt": -23.17,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-06": {
+            "return_pct": 0.08,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.57,
+            "pnl_usdt": 1.51,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 11.05,
+            "pnl_usdt": 239.42,
+            "trades": 10,
+            "win_rate_pct": 70.0
+          },
+          "2026-09": {
+            "return_pct": 10.61,
+            "pnl_usdt": 224.46,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -4.1,
+            "pnl_usdt": -85.52,
+            "trades": 7,
+            "win_rate_pct": 28.6
+          },
+          "2026-11": {
+            "return_pct": -1.74,
+            "pnl_usdt": -42.21,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2026-12": {
+            "return_pct": 2.0,
+            "pnl_usdt": 47.7,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      },
+      "2d3e11b_bag5_mtm": {
+        "config": "2d3e11b_bag5_mtm",
+        "open_at_end": 0,
+        "total_return_pct": 130.73,
+        "total_pnl_usdt": 1307.33,
+        "final_equity_usdt": 2307.33,
+        "trades_count": 312,
+        "win_rate_pct": 52.2,
+        "avg_net_pct": 1.838,
+        "total_rollovers": 54,
+        "dd_monthly_pct": -12.56,
+        "dd_hourly_mtm_pct": -23.82,
+        "months_pos": 20,
+        "months_total": 48,
+        "t_day": 1.98,
+        "by_reason": {
+          "TIME_EXIT": 250,
+          "TP_LIMIT": 40,
+          "PROTECTIVE_EXIT": 22
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 25.47,
+            "pnl_usdt": 329.23,
+            "trades": 95,
+            "win_rate_pct": 54.7,
+            "avg_net_pct": 1.92,
+            "rollovers": 25,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -15.65
+          },
+          "2024": {
+            "return_pct": 64.65,
+            "pnl_usdt": 748.77,
+            "trades": 107,
+            "win_rate_pct": 59.8,
+            "avg_net_pct": 2.852,
+            "rollovers": 29,
+            "months_pos": 5,
+            "months_neg": 5,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -18.62
+          },
+          "2025": {
+            "return_pct": -1.77,
+            "pnl_usdt": -48.66,
+            "trades": 58,
+            "win_rate_pct": 41.4,
+            "avg_net_pct": -0.0,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -19.16
+          },
+          "2026": {
+            "return_pct": 13.7,
+            "pnl_usdt": 277.99,
+            "trades": 52,
+            "win_rate_pct": 44.2,
+            "avg_net_pct": 1.653,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -11.2
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.72,
+            "pnl_usdt": 27.22,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 10.96,
+            "pnl_usdt": 61.11,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2023-04": {
+            "return_pct": -4.28,
+            "pnl_usdt": 2.7,
+            "trades": 31,
+            "win_rate_pct": 51.6
+          },
+          "2023-05": {
+            "return_pct": -0.64,
+            "pnl_usdt": -6.95,
+            "trades": 7,
+            "win_rate_pct": 57.1
+          },
+          "2023-06": {
+            "return_pct": 1.53,
+            "pnl_usdt": 16.58,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.12,
+            "pnl_usdt": -34.38,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.7,
+            "pnl_usdt": -18.14,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2023-11": {
+            "return_pct": 2.61,
+            "pnl_usdt": 27.33,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 16.67,
+            "pnl_usdt": 253.76,
+            "trades": 21,
+            "win_rate_pct": 66.7
+          },
+          "2024-01": {
+            "return_pct": -5.84,
+            "pnl_usdt": -147.81,
+            "trades": 9,
+            "win_rate_pct": 11.1
+          },
+          "2024-02": {
+            "return_pct": 10.76,
+            "pnl_usdt": 116.48,
+            "trades": 9,
+            "win_rate_pct": 88.9
+          },
+          "2024-03": {
+            "return_pct": 19.82,
+            "pnl_usdt": 269.97,
+            "trades": 30,
+            "win_rate_pct": 76.7
+          },
+          "2024-04": {
+            "return_pct": -6.12,
+            "pnl_usdt": -95.9,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.46,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": -0.41,
+            "pnl_usdt": 0.75,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -6.85,
+            "pnl_usdt": -100.9,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -0.07,
+            "pnl_usdt": -0.9,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 32.39,
+            "pnl_usdt": 337.22,
+            "trades": 14,
+            "win_rate_pct": 78.6
+          },
+          "2024-12": {
+            "return_pct": 13.83,
+            "pnl_usdt": 369.86,
+            "trades": 31,
+            "win_rate_pct": 64.5
+          },
+          "2025-01": {
+            "return_pct": -4.19,
+            "pnl_usdt": -98.54,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-02": {
+            "return_pct": -4.41,
+            "pnl_usdt": -87.31,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": -3.67,
+            "pnl_usdt": -69.48,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2025-04": {
+            "return_pct": 3.63,
+            "pnl_usdt": 66.08,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -3.96,
+            "pnl_usdt": -34.78,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2025-06": {
+            "return_pct": 4.33,
+            "pnl_usdt": 38.57,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2025-07": {
+            "return_pct": 9.89,
+            "pnl_usdt": 230.15,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-08": {
+            "return_pct": -3.89,
+            "pnl_usdt": -123.94,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 1.4,
+            "pnl_usdt": 27.91,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2025-10": {
+            "return_pct": 0.81,
+            "pnl_usdt": 19.62,
+            "trades": 12,
+            "win_rate_pct": 50.0
+          },
+          "2025-11": {
+            "return_pct": -0.67,
+            "pnl_usdt": -16.92,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.48,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.78,
+            "pnl_usdt": -65.77,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.78,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-05": {
+            "return_pct": -0.34,
+            "pnl_usdt": -21.99,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-06": {
+            "return_pct": 0.08,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.57,
+            "pnl_usdt": 1.43,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 11.05,
+            "pnl_usdt": 227.23,
+            "trades": 10,
+            "win_rate_pct": 70.0
+          },
+          "2026-09": {
+            "return_pct": 10.61,
+            "pnl_usdt": 213.03,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -4.1,
+            "pnl_usdt": -81.17,
+            "trades": 7,
+            "win_rate_pct": 28.6
+          },
+          "2026-11": {
+            "return_pct": -1.74,
+            "pnl_usdt": -40.06,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2026-12": {
+            "return_pct": 2.0,
+            "pnl_usdt": 45.28,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      },
+      "2d3e11b_prod_19": {
+        "config": "2d3e11b_prod_19",
+        "open_at_end": 0,
+        "total_return_pct": 104.11,
+        "total_pnl_usdt": 1041.11,
+        "final_equity_usdt": 2041.11,
+        "trades_count": 307,
+        "win_rate_pct": 51.5,
+        "avg_net_pct": 1.623,
+        "total_rollovers": 57,
+        "dd_monthly_pct": -12.11,
+        "dd_hourly_mtm_pct": -20.97,
+        "months_pos": 20,
+        "months_total": 48,
+        "t_day": 1.87,
+        "by_reason": {
+          "TIME_EXIT": 246,
+          "TP_LIMIT": 39,
+          "PROTECTIVE_EXIT": 22
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 22.8,
+            "pnl_usdt": 281.71,
+            "trades": 93,
+            "win_rate_pct": 53.8,
+            "avg_net_pct": 1.935,
+            "rollovers": 25,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -14.03
+          },
+          "2024": {
+            "return_pct": 49.09,
+            "pnl_usdt": 558.01,
+            "trades": 105,
+            "win_rate_pct": 59.0,
+            "avg_net_pct": 2.499,
+            "rollovers": 31,
+            "months_pos": 5,
+            "months_neg": 5,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -17.54
+          },
+          "2025": {
+            "return_pct": -1.22,
+            "pnl_usdt": -31.25,
+            "trades": 58,
+            "win_rate_pct": 41.4,
+            "avg_net_pct": -0.255,
+            "rollovers": 1,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -17.04
+          },
+          "2026": {
+            "return_pct": 12.86,
+            "pnl_usdt": 232.64,
+            "trades": 51,
+            "win_rate_pct": 43.1,
+            "avg_net_pct": 1.389,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -8.33
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.89,
+            "pnl_usdt": 28.92,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 9.61,
+            "pnl_usdt": 50.34,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2023-04": {
+            "return_pct": -3.34,
+            "pnl_usdt": 10.83,
+            "trades": 30,
+            "win_rate_pct": 53.3
+          },
+          "2023-05": {
+            "return_pct": -1.01,
+            "pnl_usdt": -11.02,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2023-06": {
+            "return_pct": 1.18,
+            "pnl_usdt": 12.78,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.05,
+            "pnl_usdt": -33.32,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.69,
+            "pnl_usdt": -17.85,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2023-11": {
+            "return_pct": 1.97,
+            "pnl_usdt": 20.46,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 15.73,
+            "pnl_usdt": 220.57,
+            "trades": 21,
+            "win_rate_pct": 66.7
+          },
+          "2024-01": {
+            "return_pct": -6.67,
+            "pnl_usdt": -135.56,
+            "trades": 11,
+            "win_rate_pct": 9.1
+          },
+          "2024-02": {
+            "return_pct": 9.93,
+            "pnl_usdt": 107.71,
+            "trades": 9,
+            "win_rate_pct": 88.9
+          },
+          "2024-03": {
+            "return_pct": 14.05,
+            "pnl_usdt": 183.19,
+            "trades": 26,
+            "win_rate_pct": 80.8
+          },
+          "2024-04": {
+            "return_pct": -6.3,
+            "pnl_usdt": -90.59,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.27,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": -0.24,
+            "pnl_usdt": 0.39,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -6.17,
+            "pnl_usdt": -83.14,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -0.05,
+            "pnl_usdt": -0.69,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 26.75,
+            "pnl_usdt": 251.46,
+            "trades": 14,
+            "win_rate_pct": 78.6
+          },
+          "2024-12": {
+            "return_pct": 14.37,
+            "pnl_usdt": 325.25,
+            "trades": 31,
+            "win_rate_pct": 64.5
+          },
+          "2025-01": {
+            "return_pct": -3.85,
+            "pnl_usdt": -79.41,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-02": {
+            "return_pct": -3.92,
+            "pnl_usdt": -69.09,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": -3.64,
+            "pnl_usdt": -61.61,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2025-04": {
+            "return_pct": 2.9,
+            "pnl_usdt": 47.32,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -3.45,
+            "pnl_usdt": -25.64,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2025-06": {
+            "return_pct": 4.24,
+            "pnl_usdt": 36.37,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2025-07": {
+            "return_pct": 7.85,
+            "pnl_usdt": 164.97,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-08": {
+            "return_pct": -3.35,
+            "pnl_usdt": -93.37,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 1.26,
+            "pnl_usdt": 22.08,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2025-10": {
+            "return_pct": 2.06,
+            "pnl_usdt": 39.1,
+            "trades": 12,
+            "win_rate_pct": 50.0
+          },
+          "2025-11": {
+            "return_pct": -0.53,
+            "pnl_usdt": -11.97,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.12,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.6,
+            "pnl_usdt": -48.82,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.72,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-05": {
+            "return_pct": -0.36,
+            "pnl_usdt": -18.82,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-06": {
+            "return_pct": 0.04,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.34,
+            "pnl_usdt": 0.68,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 9.8,
+            "pnl_usdt": 177.45,
+            "trades": 9,
+            "win_rate_pct": 66.7
+          },
+          "2026-09": {
+            "return_pct": 9.27,
+            "pnl_usdt": 172.72,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -3.06,
+            "pnl_usdt": -59.12,
+            "trades": 7,
+            "win_rate_pct": 28.6
+          },
+          "2026-11": {
+            "return_pct": -1.39,
+            "pnl_usdt": -28.24,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2026-12": {
+            "return_pct": 1.84,
+            "pnl_usdt": 36.8,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      },
+      "7e_prod": {
+        "config": "7e_prod",
+        "open_at_end": 0,
+        "total_return_pct": 95.67,
+        "total_pnl_usdt": 956.67,
+        "final_equity_usdt": 1956.67,
+        "trades_count": 337,
+        "win_rate_pct": 49.6,
+        "avg_net_pct": 1.458,
+        "total_rollovers": 65,
+        "dd_monthly_pct": -13.56,
+        "dd_hourly_mtm_pct": -21.71,
+        "months_pos": 22,
+        "months_total": 48,
+        "t_day": 1.72,
+        "by_reason": {
+          "TIME_EXIT": 260,
+          "TP_LIMIT": 39,
+          "PROTECTIVE_EXIT": 38
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 19.73,
+            "pnl_usdt": 252.39,
+            "trades": 95,
+            "win_rate_pct": 53.7,
+            "avg_net_pct": 1.823,
+            "rollovers": 31,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -16.63
+          },
+          "2024": {
+            "return_pct": 52.37,
+            "pnl_usdt": 566.47,
+            "trades": 111,
+            "win_rate_pct": 55.9,
+            "avg_net_pct": 2.56,
+            "rollovers": 31,
+            "months_pos": 7,
+            "months_neg": 5,
+            "months_flat": 0,
+            "months_total": 12,
+            "dd_hourly_pct": -17.61
+          },
+          "2025": {
+            "return_pct": -4.78,
+            "pnl_usdt": -81.8,
+            "trades": 80,
+            "win_rate_pct": 40.0,
+            "avg_net_pct": -0.46,
+            "rollovers": 3,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -20.69
+          },
+          "2026": {
+            "return_pct": 12.64,
+            "pnl_usdt": 219.61,
+            "trades": 51,
+            "win_rate_pct": 43.1,
+            "avg_net_pct": 1.392,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -8.48
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.93,
+            "pnl_usdt": 29.34,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 9.91,
+            "pnl_usdt": 41.31,
+            "trades": 11,
+            "win_rate_pct": 54.5
+          },
+          "2023-04": {
+            "return_pct": -4.91,
+            "pnl_usdt": 23.3,
+            "trades": 30,
+            "win_rate_pct": 53.3
+          },
+          "2023-05": {
+            "return_pct": -0.82,
+            "pnl_usdt": -27.03,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-06": {
+            "return_pct": 0.83,
+            "pnl_usdt": 8.82,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.08,
+            "pnl_usdt": -33.1,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.68,
+            "pnl_usdt": -17.46,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2023-11": {
+            "return_pct": 1.57,
+            "pnl_usdt": 16.5,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 14.98,
+            "pnl_usdt": 210.73,
+            "trades": 24,
+            "win_rate_pct": 62.5
+          },
+          "2024-01": {
+            "return_pct": -6.71,
+            "pnl_usdt": -135.42,
+            "trades": 10,
+            "win_rate_pct": 10.0
+          },
+          "2024-02": {
+            "return_pct": 11.28,
+            "pnl_usdt": 120.41,
+            "trades": 10,
+            "win_rate_pct": 90.0
+          },
+          "2024-03": {
+            "return_pct": 13.21,
+            "pnl_usdt": 169.79,
+            "trades": 25,
+            "win_rate_pct": 80.0
+          },
+          "2024-04": {
+            "return_pct": -6.41,
+            "pnl_usdt": -90.21,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.28,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": 0.34,
+            "pnl_usdt": 8.25,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -6.2,
+            "pnl_usdt": -82.12,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -1.21,
+            "pnl_usdt": -15.08,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": -0.04,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 1.02,
+            "pnl_usdt": 11.94,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2024-11": {
+            "return_pct": 27.41,
+            "pnl_usdt": 252.84,
+            "trades": 15,
+            "win_rate_pct": 73.3
+          },
+          "2024-12": {
+            "return_pct": 15.48,
+            "pnl_usdt": 326.07,
+            "trades": 31,
+            "win_rate_pct": 58.1
+          },
+          "2025-01": {
+            "return_pct": -3.88,
+            "pnl_usdt": -65.43,
+            "trades": 10,
+            "win_rate_pct": 50.0
+          },
+          "2025-02": {
+            "return_pct": -4.47,
+            "pnl_usdt": -78.32,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": -3.53,
+            "pnl_usdt": -59.08,
+            "trades": 7,
+            "win_rate_pct": 14.3
+          },
+          "2025-04": {
+            "return_pct": 1.6,
+            "pnl_usdt": 47.39,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -3.96,
+            "pnl_usdt": -86.58,
+            "trades": 11,
+            "win_rate_pct": 9.1
+          },
+          "2025-06": {
+            "return_pct": 4.72,
+            "pnl_usdt": 74.39,
+            "trades": 6,
+            "win_rate_pct": 100.0
+          },
+          "2025-07": {
+            "return_pct": 8.07,
+            "pnl_usdt": 164.88,
+            "trades": 5,
+            "win_rate_pct": 100.0
+          },
+          "2025-08": {
+            "return_pct": -3.36,
+            "pnl_usdt": -91.68,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 1.29,
+            "pnl_usdt": 22.2,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2025-10": {
+            "return_pct": 0.96,
+            "pnl_usdt": 9.52,
+            "trades": 18,
+            "win_rate_pct": 33.3
+          },
+          "2025-11": {
+            "return_pct": -1.49,
+            "pnl_usdt": -19.09,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.11,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.59,
+            "pnl_usdt": -46.7,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.71,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-05": {
+            "return_pct": -0.35,
+            "pnl_usdt": -17.84,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-06": {
+            "return_pct": 0.05,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.35,
+            "pnl_usdt": 0.72,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 9.81,
+            "pnl_usdt": 170.64,
+            "trades": 9,
+            "win_rate_pct": 66.7
+          },
+          "2026-09": {
+            "return_pct": 9.05,
+            "pnl_usdt": 161.86,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -3.11,
+            "pnl_usdt": -57.5,
+            "trades": 7,
+            "win_rate_pct": 28.6
+          },
+          "2026-11": {
+            "return_pct": -1.39,
+            "pnl_usdt": -27.13,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2026-12": {
+            "return_pct": 1.85,
+            "pnl_usdt": 35.56,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      },
+      "2d3e11b_prod": {
+        "config": "2d3e11b_prod",
+        "open_at_end": 0,
+        "total_return_pct": 105.89,
+        "total_pnl_usdt": 1058.9,
+        "final_equity_usdt": 2058.9,
+        "trades_count": 307,
+        "win_rate_pct": 51.8,
+        "avg_net_pct": 1.642,
+        "total_rollovers": 57,
+        "dd_monthly_pct": -12.08,
+        "dd_hourly_mtm_pct": -20.9,
+        "months_pos": 20,
+        "months_total": 48,
+        "t_day": 1.89,
+        "by_reason": {
+          "TIME_EXIT": 246,
+          "TP_LIMIT": 39,
+          "PROTECTIVE_EXIT": 22
+        },
+        "by_year": {
+          "2023": {
+            "return_pct": 23.15,
+            "pnl_usdt": 285.12,
+            "trades": 93,
+            "win_rate_pct": 54.8,
+            "avg_net_pct": 1.953,
+            "rollovers": 25,
+            "months_pos": 5,
+            "months_neg": 4,
+            "months_flat": 3,
+            "months_total": 12,
+            "dd_hourly_pct": -13.96
+          },
+          "2024": {
+            "return_pct": 49.54,
+            "pnl_usdt": 565.34,
+            "trades": 105,
+            "win_rate_pct": 59.0,
+            "avg_net_pct": 2.518,
+            "rollovers": 31,
+            "months_pos": 5,
+            "months_neg": 5,
+            "months_flat": 2,
+            "months_total": 12,
+            "dd_hourly_pct": -17.48
+          },
+          "2025": {
+            "return_pct": -1.08,
+            "pnl_usdt": -28.79,
+            "trades": 58,
+            "win_rate_pct": 41.4,
+            "avg_net_pct": -0.238,
+            "rollovers": 1,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -16.98
+          },
+          "2026": {
+            "return_pct": 13.02,
+            "pnl_usdt": 237.23,
+            "trades": 51,
+            "win_rate_pct": 43.1,
+            "avg_net_pct": 1.406,
+            "rollovers": 0,
+            "months_pos": 5,
+            "months_neg": 6,
+            "months_flat": 1,
+            "months_total": 12,
+            "dd_hourly_pct": -8.32
+          }
+        },
+        "by_month": {
+          "2023-01": {
+            "return_pct": 2.92,
+            "pnl_usdt": 29.17,
+            "trades": 8,
+            "win_rate_pct": 75.0
+          },
+          "2023-02": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-03": {
+            "return_pct": 9.66,
+            "pnl_usdt": 50.7,
+            "trades": 12,
+            "win_rate_pct": 58.3
+          },
+          "2023-04": {
+            "return_pct": -3.28,
+            "pnl_usdt": 11.72,
+            "trades": 30,
+            "win_rate_pct": 53.3
+          },
+          "2023-05": {
+            "return_pct": -0.99,
+            "pnl_usdt": -10.85,
+            "trades": 6,
+            "win_rate_pct": 50.0
+          },
+          "2023-06": {
+            "return_pct": 1.19,
+            "pnl_usdt": 12.84,
+            "trades": 2,
+            "win_rate_pct": 100.0
+          },
+          "2023-07": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-08": {
+            "return_pct": -3.04,
+            "pnl_usdt": -33.22,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2023-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2023-10": {
+            "return_pct": -1.68,
+            "pnl_usdt": -17.76,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2023-11": {
+            "return_pct": 1.97,
+            "pnl_usdt": 20.57,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2023-12": {
+            "return_pct": 15.83,
+            "pnl_usdt": 221.96,
+            "trades": 21,
+            "win_rate_pct": 66.7
+          },
+          "2024-01": {
+            "return_pct": -6.65,
+            "pnl_usdt": -135.59,
+            "trades": 11,
+            "win_rate_pct": 9.1
+          },
+          "2024-02": {
+            "return_pct": 9.98,
+            "pnl_usdt": 108.51,
+            "trades": 9,
+            "win_rate_pct": 88.9
+          },
+          "2024-03": {
+            "return_pct": 14.14,
+            "pnl_usdt": 184.95,
+            "trades": 26,
+            "win_rate_pct": 80.8
+          },
+          "2024-04": {
+            "return_pct": -6.29,
+            "pnl_usdt": -90.77,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-05": {
+            "return_pct": 0.28,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-06": {
+            "return_pct": -0.24,
+            "pnl_usdt": 0.41,
+            "trades": 1,
+            "win_rate_pct": 100.0
+          },
+          "2024-07": {
+            "return_pct": -6.16,
+            "pnl_usdt": -83.32,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2024-08": {
+            "return_pct": -0.05,
+            "pnl_usdt": -0.67,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2024-09": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-10": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2024-11": {
+            "return_pct": 26.83,
+            "pnl_usdt": 253.3,
+            "trades": 14,
+            "win_rate_pct": 78.6
+          },
+          "2024-12": {
+            "return_pct": 14.45,
+            "pnl_usdt": 328.5,
+            "trades": 31,
+            "win_rate_pct": 64.5
+          },
+          "2025-01": {
+            "return_pct": -3.84,
+            "pnl_usdt": -79.64,
+            "trades": 6,
+            "win_rate_pct": 33.3
+          },
+          "2025-02": {
+            "return_pct": -3.92,
+            "pnl_usdt": -69.36,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-03": {
+            "return_pct": -3.63,
+            "pnl_usdt": -61.71,
+            "trades": 6,
+            "win_rate_pct": 16.7
+          },
+          "2025-04": {
+            "return_pct": 2.92,
+            "pnl_usdt": 47.85,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2025-05": {
+            "return_pct": -3.43,
+            "pnl_usdt": -25.65,
+            "trades": 4,
+            "win_rate_pct": 25.0
+          },
+          "2025-06": {
+            "return_pct": 4.25,
+            "pnl_usdt": 36.93,
+            "trades": 8,
+            "win_rate_pct": 37.5
+          },
+          "2025-07": {
+            "return_pct": 7.88,
+            "pnl_usdt": 166.44,
+            "trades": 4,
+            "win_rate_pct": 100.0
+          },
+          "2025-08": {
+            "return_pct": -3.35,
+            "pnl_usdt": -93.87,
+            "trades": 4,
+            "win_rate_pct": 0.0
+          },
+          "2025-09": {
+            "return_pct": 1.26,
+            "pnl_usdt": 22.35,
+            "trades": 3,
+            "win_rate_pct": 66.7
+          },
+          "2025-10": {
+            "return_pct": 2.1,
+            "pnl_usdt": 39.89,
+            "trades": 12,
+            "win_rate_pct": 50.0
+          },
+          "2025-11": {
+            "return_pct": -0.53,
+            "pnl_usdt": -12.02,
+            "trades": 1,
+            "win_rate_pct": 0.0
+          },
+          "2025-12": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-01": {
+            "return_pct": -2.11,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-02": {
+            "return_pct": -0.59,
+            "pnl_usdt": -48.98,
+            "trades": 5,
+            "win_rate_pct": 20.0
+          },
+          "2026-03": {
+            "return_pct": 0.0,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-04": {
+            "return_pct": -0.71,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-05": {
+            "return_pct": -0.35,
+            "pnl_usdt": -18.71,
+            "trades": 6,
+            "win_rate_pct": 0.0
+          },
+          "2026-06": {
+            "return_pct": 0.05,
+            "pnl_usdt": 0.0,
+            "trades": 0,
+            "win_rate_pct": 0.0
+          },
+          "2026-07": {
+            "return_pct": 0.35,
+            "pnl_usdt": 0.75,
+            "trades": 2,
+            "win_rate_pct": 50.0
+          },
+          "2026-08": {
+            "return_pct": 9.85,
+            "pnl_usdt": 179.64,
+            "trades": 9,
+            "win_rate_pct": 66.7
+          },
+          "2026-09": {
+            "return_pct": 9.29,
+            "pnl_usdt": 174.42,
+            "trades": 6,
+            "win_rate_pct": 83.3
+          },
+          "2026-10": {
+            "return_pct": -3.06,
+            "pnl_usdt": -59.32,
+            "trades": 7,
+            "win_rate_pct": 28.6
+          },
+          "2026-11": {
+            "return_pct": -1.37,
+            "pnl_usdt": -28.0,
+            "trades": 10,
+            "win_rate_pct": 30.0
+          },
+          "2026-12": {
+            "return_pct": 1.85,
+            "pnl_usdt": 37.42,
+            "trades": 6,
+            "win_rate_pct": 66.7
+          }
+        }
+      }
+    }
+  }
+}
